@@ -95,7 +95,7 @@ h1 em{font-style:italic;color:var(--blue)}
 .skin-r{display:flex;flex-direction:column;min-width:0}
 .face{background:var(--paper);border-radius:var(--r);box-shadow:var(--shadow);padding:20px 20px 18px;display:flex;flex-direction:column}
 .face .fwrap{flex:1;display:grid;place-items:center}
-.face svg{max-width:270px;margin:0 auto}
+.face svg{max-width:320px;width:100%;margin:0 auto}
 .legend{display:grid;gap:4px;margin-top:10px}
 .legend button{display:flex;justify-content:space-between;align-items:center;gap:10px;border:0;background:none;text-align:left;padding:9px 12px;border-radius:12px;font-size:14px;font-weight:600;color:var(--ink2);cursor:pointer}
 .legend button span{font-size:12px;color:var(--mute);font-weight:700;background:var(--bg);border-radius:999px;padding:2px 8px}
@@ -348,7 +348,7 @@ footer a{text-decoration:none;font-weight:600}
     </div>
     <div class="hero-pic">
       <div class="arch"><img src="img/tetiana.jpg" alt="Tetiana Shevchuk im Behandlungsraum am Limmatquai 118" fetchpriority="high"></div>
-      <div class="badge b1"><b>Tetiana Shevchuk</b><span lang="de">Dermokosmetologin, medizinische Ausbildung in Pharmakologie</span><span lang="en">Dermo-cosmetologist, medical training in pharmacology</span><span lang="ru">Дермокосметолог, высшее медицинское образование, фармакология</span></div>
+      <div class="badge b1"><b><span lang="de">Tetiana Shevchuk</span><span lang="en">Tetiana Shevchuk</span><span lang="ru">Татьяна Шевчук</span></b><span lang="de">Dermokosmetologin, medizinische Ausbildung in Pharmakologie</span><span lang="en">Dermo-cosmetologist, medical training in pharmacology</span><span lang="ru">Дермокосметолог, высшее медицинское образование, фармакология</span></div>
       <div class="badge b2"><b>5,0</b><div class="stars">★★★★★</div><span lang="de">66 Bewertungen</span><span lang="en">66 reviews</span><span lang="ru">66 отзывов</span></div>
     </div>
   </div>
@@ -365,7 +365,7 @@ footer a{text-decoration:none;font-weight:600}
     </div>
     <div class="skin">
       <div class="face">
-        <div class="fwrap"><svg viewBox="0 0 300 360" aria-hidden="true">
+        <div class="fwrap"><svg viewBox="-50 0 400 360" aria-hidden="true">
           <path class="fill" d="M150 30c58 0 92 44 92 104 0 40-12 76-34 102-18 21-38 32-58 32s-40-11-58-32c-22-26-34-62-34-102 0-60 34-104 92-104z"/>
           <path class="line" d="M150 30c58 0 92 44 92 104 0 40-12 76-34 102-18 21-38 32-58 32s-40-11-58-32c-22-26-34-62-34-102 0-60 34-104 92-104z"/>
           <path class="line" d="M112 268c-2 26-10 44-26 62M188 268c2 26 10 44 26 62"/>
@@ -596,17 +596,17 @@ const T=[
 ];
 const C={
  all:{de:'Alle',en:'All',ru:'Все'},
- akne:{de:'Akne & Unreinheiten',en:'Acne & breakouts',ru:'Акне и высыпания',x:150,y:212,
+ akne:{de:'Akne & Unreinheiten',en:'Acne & breakouts',ru:'Акне и высыпания',x:112,y:224,s:{de:'Akne',en:'Acne',ru:'Акне'},
    t:{de:'Akne, Post-Akne, entzündete Poren',en:'Acne, post-acne, inflamed pores',ru:'Акне, постакне, воспалённые поры'}},
- roet:{de:'Rötungen & Couperose',en:'Redness & couperose',ru:'Покраснения и купероз',x:206,y:180,
+ roet:{de:'Rötungen & Couperose',en:'Redness & couperose',ru:'Покраснения и купероз',x:206,y:184,s:{de:'Rötungen',en:'Redness',ru:'Покраснения'},
    t:{de:'Rosazea, Couperose, empfindliche Haut',en:'Rosacea, couperose, sensitive skin',ru:'Розацеа, купероз, чувствительная кожа'}},
- pigment:{de:'Pigmentflecken',en:'Pigmentation',ru:'Пигментация',x:150,y:82,
+ pigment:{de:'Pigmentflecken',en:'Pigmentation',ru:'Пигментация',x:150,y:82,s:{de:'Pigment',en:'Pigment',ru:'Пигмент'},
    t:{de:'dunkle Flecken, ungleichmässiger Teint',en:'dark spots, uneven tone',ru:'тёмные пятна, неровный тон'}},
- feucht:{de:'Trockenheit & fahler Teint',en:'Dryness & dullness',ru:'Сухость и тусклость',x:92,y:182,
+ feucht:{de:'Trockenheit & fahler Teint',en:'Dryness & dullness',ru:'Сухость и тусклость',x:94,y:176,s:{de:'Trockenheit',en:'Dryness',ru:'Сухость'},
    t:{de:'Feuchtigkeitsverlust, müde Haut, nach der Sonne',en:'moisture loss, tired skin, after the sun',ru:'потеря влаги, уставшая кожа, после солнца'}},
- straff:{de:'Spannkraft & Fältchen',en:'Firmness & wrinkles',ru:'Тонус и морщины',x:150,y:262,
+ straff:{de:'Spannkraft & Fältchen',en:'Firmness & wrinkles',ru:'Тонус и морщины',x:150,y:262,s:{de:'Spannkraft',en:'Firmness',ru:'Тонус'},
    t:{de:'Kontur, Elastizität, erste Alterungszeichen',en:'contour, elasticity, first signs of ageing',ru:'контур, упругость, возрастные изменения'}},
- augen:{de:'Augenpartie',en:'Eye area',ru:'Зона вокруг глаз',x:200,y:132,
+ augen:{de:'Augenpartie',en:'Eye area',ru:'Зона вокруг глаз',x:200,y:132,s:{de:'Augen',en:'Eyes',ru:'Глаза'},
    t:{de:'Augenringe, Schwellungen, Krähenfüsse',en:'dark circles, puffiness, crow’s feet',ru:'тёмные круги, отёки, «гусиные лапки»'}}
 };
 const U={min:{de:'Min.',en:'min',ru:'мин'},kur:{de:'Kur',en:'Course',ru:'Курс'},beh:{de:'Behandlungen',en:'sessions',ru:'процедур'},ask:{de:'Anfragen',en:'Request',ru:'Записаться'},season:{de:'Saison',en:'Season',ru:'Сезон'},
@@ -630,8 +630,8 @@ function setLang(l){L=l;document.documentElement.dataset.l=l;document.documentEl
   const u=new URL(location);u.searchParams.set('lang',l);history.replaceState(null,'',u);render();}
 function svgSpots(){const svg=$('.face svg');svg.querySelectorAll('.spot').forEach(s=>s.remove());
   Object.keys(C).filter(k=>k!=='all').forEach(k=>{const c=C[k];const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.setAttribute('class','spot'+(cur===k?' on':''));g.setAttribute('tabindex','0');g.setAttribute('role','button');
-    const left=c.x<150, mid=c.x===150;const tx=mid?c.x:(left?c.x-16:c.x+16);const anchor=mid?'middle':(left?'end':'start');const ty=mid?c.y+(c.y>200?28:-16):c.y+4;
-    g.innerHTML=`<circle class="o" cx="${c.x}" cy="${c.y}" r="10"/><circle class="i" cx="${c.x}" cy="${c.y}" r="3.5"/><text x="${tx}" y="${ty}" text-anchor="${anchor}">${c[L].split(' & ')[0]}</text>`;
+    const left=c.x<150, mid=c.x===150;/*short labels*/const tx=mid?c.x:(left?c.x-16:c.x+16);const anchor=mid?'middle':(left?'end':'start');const ty=mid?c.y+(c.y>200?28:-16):c.y+4;
+    g.innerHTML=`<circle class="o" cx="${c.x}" cy="${c.y}" r="10"/><circle class="i" cx="${c.x}" cy="${c.y}" r="3.5"/><text x="${tx}" y="${ty}" text-anchor="${anchor}">${c.s[L]}</text>`;
     g.addEventListener('click',()=>select(cur===k?'all':k));g.addEventListener('keydown',e=>{if(e.key==='Enter')select(k)});svg.appendChild(g);});}
 function select(k){cur=k;render();if(window.innerWidth<900&&k!=='all'){$('#note').scrollIntoView({behavior:'smooth',block:'start'})}}
 function render(){
