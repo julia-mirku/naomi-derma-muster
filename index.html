@@ -24,7 +24,7 @@
   --dur-micro:120ms;--dur-short:220ms;--dur-long:420ms;
   --container:1280px;--gutter:56px;--gap-columns:32px;--section-gap:128px;
   --z-raised:10;--z-sticky-nav:300;--z-modal:400;
-  --color-paper:#F1F7F6;--color-paper-2:#E4EEEC;--color-warm:#F5EAE1;--sea-5:rgba(10,63,61,.05);--white-55:rgba(255,255,255,.55);--color-peach:#E08F6C;--color-on-accent:#3A1F12;--color-warm-ink:#083230;--color-warm-ink-2:oklch(42% .035 70);--peach-10:rgba(232,161,129,.10);--peach-18:rgba(232,161,129,.18);--peach-25:rgba(232,161,129,.25);--shadow-warm:rgba(10,40,38,.55);--warm-60:rgba(245,234,225,.6);--color-paper-3:oklch(90% .02 185);
+  --color-paper:#F1F7F6;--color-mint:#DDEBE8;--color-warm-hi:#FBF5EF;--color-warm-lo:#F2DED0;--color-river-deep:#072E2C;--color-paper-2:#E4EEEC;--color-warm:#F5EAE1;--sea-5:rgba(10,63,61,.05);--white-55:rgba(255,255,255,.55);--color-peach:#E08F6C;--color-on-accent:#3A1F12;--color-warm-ink:#083230;--color-warm-ink-2:oklch(42% .035 70);--peach-10:rgba(232,161,129,.10);--peach-18:rgba(232,161,129,.18);--peach-25:rgba(232,161,129,.25);--shadow-warm:rgba(10,40,38,.55);--warm-60:rgba(245,234,225,.6);--color-paper-3:oklch(90% .02 185);
   --color-card:oklch(99.5% .003 185);
   --color-ink:#0F3433;--color-ink-2:oklch(42% .04 190);--color-muted:oklch(54% .03 190);
   --color-rule:oklch(29% .045 190 / .12);
@@ -338,29 +338,24 @@ html[data-face="on"] .face{display:block}
 html[data-face="on"] .face-hint{display:block}
 html[data-face="on"] .chooser{flex-direction:row;align-items:center;gap:var(--space-lg)}
 .chooser-r{display:flex;flex-direction:column;gap:var(--space-2xs);min-width:0}
-/* skin on scroll */
+/* skin before/after slider */
 .scrub{display:none;padding-block:var(--space-3xl) 0}
 html[data-scrub="on"] .scrub{display:block}
 html[data-scrub="on"] .result{padding-top:var(--space-2xl)}
 .scrub-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--space-2xl);align-items:stretch}
 .scrub-txt{display:flex;flex-direction:column;gap:var(--space-lg);justify-content:center;padding-block:var(--space-xl)}
 .scrub-note{font-size:var(--text-xs);color:var(--color-muted)}
-.scrub-pic{position:relative;margin:0;border-radius:var(--radius-card);overflow:hidden;min-height:420px;background:var(--color-paper-3);--p:0}
+.scrub-pic{position:relative;margin:0;border-radius:var(--radius-card);overflow:hidden;min-height:420px;background:var(--color-paper-3);--x:50%;user-select:none}
 .scrub-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.scrub-pic .s-b{opacity:var(--p)}
-.s-l{position:absolute;bottom:var(--space-md);left:var(--space-md);background:var(--tint-4);color:var(--color-on-river);font-size:var(--text-xs);font-weight:600;padding:var(--space-2xs) var(--space-sm);border-radius:var(--radius-pill)}
-.s-l1{opacity:clamp(0,calc((.5 - var(--p))*12),1)}.s-l2{opacity:clamp(0,calc((var(--p) - .5)*12),1)}
-@supports (animation-timeline: view()){
-  @media (prefers-reduced-motion:no-preference){
-    .scrub-pic{animation:clear linear both;animation-timeline:view();animation-range:entry 60% cover 62%}
-    @keyframes clear{from{--p:0}to{--p:1}}
-  }
-}
-@media (prefers-reduced-motion:reduce){
-  .scrub-pic{aspect-ratio:2/1}
-  .scrub-pic img{width:50%}.scrub-pic .s-b{left:50%;opacity:1}
-  .s-l1,.s-l2{opacity:1}.s-l2{left:calc(50% + var(--space-md))}
-}
+.scrub-pic .s-b{clip-path:inset(0 0 0 var(--x))}
+.s-l{position:absolute;bottom:var(--space-md);left:var(--space-md);z-index:2;pointer-events:none;background:var(--tint-4);color:var(--color-on-river);font-size:var(--text-xs);font-weight:600;padding:var(--space-2xs) var(--space-sm);border-radius:var(--radius-pill)}
+.s-l2{left:auto;right:var(--space-md)}
+.ba-line{position:absolute;top:0;bottom:0;left:var(--x);width:2px;margin-left:-1px;background:var(--color-card);z-index:2;pointer-events:none}
+.ba-knob{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:space-between;width:64px;height:44px;padding:0 var(--space-2xs);border-radius:var(--radius-pill);background:var(--color-card);color:var(--color-river);box-shadow:var(--shadow-card);transition:transform var(--dur-short) var(--ease-out)}
+.ba-knob svg{width:18px;height:18px}
+.ba-range{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;z-index:3;touch-action:pan-y}
+.scrub-pic:hover .ba-knob,.ba-range:focus-visible~.ba-line .ba-knob{transform:translate(-50%,-50%) scale(1.08)}
+.ba-range:focus-visible~.ba-line .ba-knob{outline:2px solid var(--color-focus);outline-offset:2px}
 
 /* photo variant: framed in hero */
 .hero-pic{display:none;margin:0;align-self:center;background:var(--color-warm);padding:var(--space-sm) var(--space-sm) 0;border-radius:var(--radius-card);box-shadow:0 24px 60px -20px var(--shadow-warm),0 0 0 1px var(--warm-60)}
@@ -427,6 +422,34 @@ footer .wrap{align-items:center}
 .meet{background:radial-gradient(60% 70% at 85% 15%,var(--peach-10),transparent 70%),radial-gradient(50% 60% at 10% 90%,var(--sea-5),transparent 70%)}
 .scrub{background:radial-gradient(55% 60% at 90% 20%,var(--peach-10),transparent 70%),var(--color-paper-2)}
 .result{background:radial-gradient(50% 55% at 8% 85%,var(--white-55),transparent 70%),radial-gradient(45% 50% at 95% 60%,var(--peach-10),transparent 70%),var(--color-paper-2)}
+/* v2.9: gradients inside blocks, white backing, cards by count */
+.meet{background:radial-gradient(60% 70% at 85% 15%,var(--peach-10),transparent 70%),linear-gradient(to bottom,var(--color-paper) 0,var(--color-paper) 25%,var(--color-mint) 100%)}
+.finder::before{background:linear-gradient(to bottom,var(--color-mint) 0,transparent 260px,transparent calc(100% - 200px),var(--color-paper-2) 100%),var(--tint-12)}
+.meet-more{background:var(--color-card)}
+.about{background:linear-gradient(165deg,var(--color-river-2) 0%,var(--color-river) 55%,var(--color-river-deep) 100%)}
+.about-txt{background:var(--color-card);color:var(--color-ink);border-radius:var(--radius-card);padding:var(--space-xl) var(--space-2xl);box-shadow:var(--shadow-card)}
+.about-txt h2{color:var(--color-river)}
+.about-txt p,.about-txt .talks,.about-txt .brands,.about .facts a{color:var(--color-ink-2)}
+.about-txt .quote{color:var(--color-accent-ink)}
+.about-txt .talks b,.about-txt .brands b,.about .facts b{color:var(--color-ink)}
+.about-txt .talks svg{color:var(--color-accent-ink)}
+.online{background:linear-gradient(to bottom,var(--color-warm-hi) 0,var(--color-warm) 40%,var(--color-warm-lo) calc(100% - 240px),var(--color-paper-2) 100%)}
+.cards[data-n="1"]{grid-template-columns:minmax(0,1fr);max-width:640px}
+@media (min-width:1101px){
+.plist{grid-auto-flow:column;grid-template-rows:repeat(var(--rows3),auto)}
+.cards[data-n="4"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cards[data-n="7"],.cards[data-n="10"],.cards[data-n="13"]{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+
+@media (min-width:641px) and (max-width:1100px){.plist{grid-auto-flow:column;grid-template-rows:repeat(var(--rows2),auto)}}
+.face{width:300px;aspect-ratio:4/5;border-radius:var(--radius-card);overflow:hidden;box-shadow:var(--shadow-card)}
+.face-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.face svg{position:absolute;inset:0;width:100%;height:100%}
+.fz>*{fill:var(--white-55);fill-opacity:.45;stroke:var(--color-card);stroke-width:3;filter:drop-shadow(0 0 6px var(--color-card))}
+.fz>.on{opacity:1}.fz>.hov{opacity:.7}
+.scrub-grid{align-items:center}
+.scrub-pic{aspect-ratio:1/1;min-height:0}
+@media (max-width:640px){html[data-face="on"] .chooser{gap:var(--space-md)}}
 /* responsive */
 @media (max-width:1100px){
   .nav{display:none}
@@ -496,7 +519,7 @@ footer .wrap{align-items:center}
 <div class="variants" role="group" aria-label="Varianten zum Vergleichen" data-a="aria-label" data-en="Variants to compare" data-ru="Варианты для сравнения">
   <div class="vs"><span class="vs-k"><span lang="de">Hintergrund oben</span><span lang="en">Top background</span><span lang="ru">Фон первого экрана</span></span><button type="button" data-v="bg" data-val="care"><span lang="de">Hautpflege</span><span lang="en">Skincare</span><span lang="ru">Уход за кожей</span></button><button type="button" data-v="bg" data-val="river"><span lang="de">Fluss</span><span lang="en">River</span><span lang="ru">Река</span></button></div>
   <div class="vs"><span class="vs-k"><span lang="de">Foto Tetiana</span><span lang="en">Tetiana’s photo</span><span lang="ru">Фото Тетианы</span></span><button type="button" data-v="photo" data-val="block"><span lang="de">eigener Block</span><span lang="en">own section</span><span lang="ru">отдельный блок</span></button><button type="button" data-v="photo" data-val="frame"><span lang="de">oben im Rahmen</span><span lang="en">top, framed</span><span lang="ru">наверху в рамке</span></button></div>
-  <div class="vs"><span class="vs-k"><span lang="de">Haut beim Scrollen</span><span lang="en">Skin on scroll</span><span lang="ru">Кожа при прокрутке</span></span><button type="button" data-v="scrub" data-val="on"><span lang="de">an</span><span lang="en">on</span><span lang="ru">вкл</span></button><button type="button" data-v="scrub" data-val="off"><span lang="de">aus</span><span lang="en">off</span><span lang="ru">выкл</span></button></div>
+  <div class="vs"><span class="vs-k"><span lang="de">Vorher/Nachher-Regler</span><span lang="en">Before/after slider</span><span lang="ru">Ползунок до/после</span></span><button type="button" data-v="scrub" data-val="on"><span lang="de">an</span><span lang="en">on</span><span lang="ru">вкл</span></button><button type="button" data-v="scrub" data-val="off"><span lang="de">aus</span><span lang="en">off</span><span lang="ru">выкл</span></button></div>
   <div class="vs"><span class="vs-k"><span lang="de">Gesichtskarte</span><span lang="en">Face map</span><span lang="ru">Схема лица</span></span><button type="button" data-v="face" data-val="on"><span lang="de">an</span><span lang="en">on</span><span lang="ru">вкл</span></button><button type="button" data-v="face" data-val="off"><span lang="de">aus</span><span lang="en">off</span><span lang="ru">выкл</span></button></div>
 </div></div>
 
@@ -578,24 +601,14 @@ footer .wrap{align-items:center}
     <div class="skin">
       <div class="panel chooser">
         <figure class="face" aria-label="Gesichtskarte" data-a="aria-label" data-en="Face map" data-ru="Схема лица">
-          <svg viewBox="0 0 240 300" aria-hidden="true">
-            <defs><filter id="zblur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="5"/></filter></defs>
-            <g class="fz" filter="url(#zblur)"><ellipse data-z="stirn" cx="120" cy="86" rx="40" ry="17"/><ellipse data-z="augen" cx="97" cy="121" rx="17" ry="9"/><ellipse data-z="augen" cx="143" cy="121" rx="17" ry="9"/><ellipse data-z="wangen" cx="86" cy="152" rx="16" ry="19"/><ellipse data-z="wangen" cx="154" cy="152" rx="16" ry="19"/><path data-z="hals" d="M102 204 L99 238 Q120 250 141 238 L138 204 Q120 214 102 204Z"/></g>
-            <g class="fl">
-              <path class="hair" d="M120 38 C 74 38 54 80 58 128 C 61 166 52 198 42 226 M120 38 C 166 38 186 80 182 128 C 179 166 188 198 198 226 M120 38 C 112 56 96 66 78 72"/>
-              <path d="M120 54 C 158 54 176 86 174 124 C 172 162 154 196 120 206 C 86 196 68 162 66 124 C 64 86 82 54 120 54 Z"/>
-              <path d="M84 107 Q97 100 110 105 M130 105 Q143 100 156 107"/>
-              <path d="M86 121 Q97 128 108 121 M132 121 Q143 128 154 121"/>
-              <path class="lash" d="M89 124 l-2 3 M94 126 l-1 3 M100 126 l0 3 M105 124 l1 3 M135 124 l-1 3 M140 126 l0 3 M146 126 l1 3 M151 124 l2 3"/>
-              <path d="M121 124 Q119 146 114 154 Q119 158 126 155"/>
-              <path d="M106 176 Q113 171 120 174 Q127 171 134 176 Q120 186 106 176 Z M106 176 Q120 179 134 176"/>
-              <path d="M103 202 Q104 224 99 238 M137 202 Q136 224 141 238 M99 238 Q68 246 36 276 M141 238 Q172 246 204 276 M106 252 Q114 256 121 253 M134 252 Q126 256 121 253"/>
-            </g>
+          <img class="face-img" src="img/gesicht.jpg" alt="" width="800" height="1000" loading="lazy">
+          <svg viewBox="0 0 600 750" preserveAspectRatio="none" aria-hidden="true">
+            <g class="fz"><ellipse data-z="stirn" cx="300" cy="122" rx="92" ry="40"/><ellipse data-z="augen" cx="238" cy="233" rx="44" ry="20"/><ellipse data-z="augen" cx="358" cy="231" rx="44" ry="20"/><ellipse data-z="wangen" cx="222" cy="300" rx="40" ry="44"/><ellipse data-z="wangen" cx="380" cy="300" rx="40" ry="44"/><ellipse data-z="hals" cx="300" cy="475" rx="62" ry="60"/><ellipse data-z="hals" cx="300" cy="610" rx="175" ry="60"/></g>
           </svg>
-          <button type="button" class="zb" data-zone="stirn" style="left:50%;top:27%"><span lang="de">Stirn</span><span lang="en">Forehead</span><span lang="ru">Лоб</span></button>
-          <button type="button" class="zb" data-zone="augen" style="left:80%;top:37%"><span lang="de">Augen</span><span lang="en">Eyes</span><span lang="ru">Глаза</span></button>
-          <button type="button" class="zb" data-zone="wangen" style="left:20%;top:52%"><span lang="de">Wangen</span><span lang="en">Cheeks</span><span lang="ru">Щёки</span></button>
-          <button type="button" class="zb" data-zone="hals" style="left:50%;top:79%"><span lang="de">Hals und Dekolleté</span><span lang="en">Neck and décolleté</span><span lang="ru">Шея и декольте</span></button>
+          <button type="button" class="zb" data-zone="stirn" style="left:50%;top:9%"><span lang="de">Stirn</span><span lang="en">Forehead</span><span lang="ru">Лоб</span></button>
+          <button type="button" class="zb" data-zone="augen" style="left:85%;top:31%"><span lang="de">Augen</span><span lang="en">Eyes</span><span lang="ru">Глаза</span></button>
+          <button type="button" class="zb" data-zone="wangen" style="left:15%;top:42%"><span lang="de">Wangen</span><span lang="en">Cheeks</span><span lang="ru">Щёки</span></button>
+          <button type="button" class="zb" data-zone="hals" style="left:50%;top:76%"><span lang="de">Hals und Dekolleté</span><span lang="en">Neck and décolleté</span><span lang="ru">Шея и декольте</span></button>
         </figure>
         <div class="chooser-r">
         <span class="k"><span lang="de">Ihr Anliegen</span><span lang="en">Your concern</span><span lang="ru">Что беспокоит</span></span>
@@ -617,13 +630,15 @@ footer .wrap{align-items:center}
   <div class="wrap scrub-grid">
     <div class="scrub-txt">
       <h2><span lang="de">Klarere Haut, Schritt für Schritt</span><span lang="en">Clearer skin, step by step</span><span lang="ru">Чистая кожа, шаг за шагом</span></h2>
-      <p class="lead"><span lang="de">Bei Akne arbeitet Tetiana mit einer Kur: Reinigung, Peelings und die passende Pflege für zu Hause. Scrollen Sie weiter und sehen Sie, wie sich die Haut beruhigt.</span><span lang="en">For acne, Tetiana works with a course: cleansing, peels and the right care at home. Keep scrolling to see the skin calm down.</span><span lang="ru">При акне Татьяна работает курсом: чистки, пилинги и подходящий домашний уход. Прокрутите дальше и посмотрите, как кожа успокаивается.</span></p>
+      <p class="lead"><span lang="de">Bei Akne arbeitet Tetiana mit einer Kur: Reinigung, Peelings und die passende Pflege für zu Hause. <br>Ziehen Sie den Regler und vergleichen Sie selbst.</span><span lang="en">For acne, Tetiana works with a course: cleansing, peels and the right care at home. <br>Drag the slider and compare for yourself.</span><span lang="ru">При акне Татьяна работает курсом: чистки, пилинги и подходящий домашний уход. <br>Потяните ползунок и сравните сами.</span></p>
     </div>
     <figure class="scrub-pic">
       <img class="s-a" src="img/haut-vorher.jpg" alt="Haut mit Rötungen und Unreinheiten" data-a="alt" data-en="Skin with redness and breakouts" data-ru="Кожа с покраснениями и высыпаниями" loading="lazy" width="1400" height="1400">
       <img class="s-b" src="img/haut-klar.jpg" alt="Dieselbe Haut, beruhigt und klar" data-a="alt" data-en="The same skin, calm and clear" data-ru="Та же кожа, спокойная и чистая" loading="lazy" width="1400" height="1400">
-      <figcaption class="s-l s-l1"><span lang="de">Vorher</span><span lang="en">Before</span><span lang="ru">До</span></figcaption>
-      <figcaption class="s-l s-l2"><span lang="de">Nach der Kur</span><span lang="en">After the course</span><span lang="ru">После курса</span></figcaption>
+      <span class="s-l s-l1"><span lang="de">Vorher</span><span lang="en">Before</span><span lang="ru">До</span></span>
+      <span class="s-l s-l2"><span lang="de">Nach der Kur</span><span lang="en">After the course</span><span lang="ru">После курса</span></span>
+          <input class="ba-range" type="range" min="0" max="100" value="50" step="1" aria-label="Vorher und nachher vergleichen" data-a="aria-label" data-en="Compare before and after" data-ru="Сравнить до и после">
+      <span class="ba-line" aria-hidden="true"><span class="ba-knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span></span>
     </figure>
   </div>
 </section>
@@ -657,7 +672,7 @@ footer .wrap{align-items:center}
     <div class="about-txt">
       <h2><span lang="de">Tetiana Shevchuk</span><span lang="en">Tetiana Shevchuk</span><span lang="ru">Татьяна Шевчук</span></h2>
       <p class="quote"><span lang="de">«Hautqualität erhalten, ohne Injektionen.»</span><span lang="en">“Preserving skin quality without injections.”</span><span lang="ru">«Сохраняю качество кожи без инъекций.»</span></p>
-      <p><span lang="de">Seit über 12 Jahren arbeite ich als Dermokosmetologin. Ich habe ein medizinisches Hochschulstudium in Pharmakologie abgeschlossen und mich in Dermatologie weitergebildet.</span><span lang="en">I have been working as a dermo-cosmetologist for over 12 years. I hold a university medical degree in pharmacology and trained further in dermatology and skin diseases.</span><span lang="ru">Я работаю дермокосметологом больше 12 лет. У меня высшее медицинское образование (фармакология), я изучала дерматологию и кожные заболевания.</span></p>
+      <p><span lang="de">Seit über 12 Jahren arbeite ich als Dermokosmetologin.<br>Ich habe ein medizinisches Hochschulstudium in Pharmakologie abgeschlossen und mich in Dermatologie weitergebildet.</span><span lang="en">I have been working as a dermo-cosmetologist for over 12 years.<br>I hold a university medical degree in pharmacology and trained further in dermatology and skin diseases.</span><span lang="ru">Я работаю дермокосметологом больше 12 лет. У меня высшее медицинское образование (фармакология), я изучала дерматологию и кожные заболевания.</span></p>
       <p><span lang="de">Ich arbeite mit Peelings, Gerätebehandlungen, Massagen und individuell abgestimmter Pflege.<br>Der Plan richtet sich nach Ihrer Haut und Ihren Bedürfnissen.</span><span lang="en">I work with peels, device treatments, massage and individually selected skincare.<br>Every plan is tailored to your skin and your needs.</span><span lang="ru">В работе использую пилинги, аппаратные процедуры, массажи и индивидуальный подбор ухода.<br>Программу составляю с учётом ваших потребностей и состояния кожи.</span></p>
       <div class="facts">
         <a href="#haut" data-filter="akne"><b><span lang="de">Akne und Post&#8209;Akne</span><span lang="en">Acne and post&#8209;acne</span><span lang="ru">Акне и постакне</span></b><span lang="de">Reinigung, Peelings</span><span lang="en">Cleansing, peels</span><span lang="ru">Чистки, пилинги</span></a>
@@ -893,7 +908,7 @@ function render(){
   document.querySelectorAll('.zb').forEach(b=>b.classList.toggle('on',cur==='z:'+b.dataset.zone));document.querySelectorAll('.fz>*').forEach(e=>e.classList.toggle('on',cur==='z:'+e.dataset.z));
   $('#note').innerHTML=cur==='all'?U.noteAll[L]:`${(zone||C[cur]).t[L]}: <b>${list.length} ${plural(list.length,L,NF[L])}</b>`;
   const cut=PH.matches&&cur!=='all'&&!showAll&&list.length>3;const shown=cut?list.slice(0,3):list;const mb=$('#moreAll');mb.hidden=!cut;mb.textContent=U.showAll[L].replace('{n}',list.length);mb.onclick=()=>{showAll=true;render()};
-  $('#cards').className=cur==='all'?'plist':'cards';
+  $('#cards').className=cur==='all'?'plist':'cards';$('#cards').dataset.n=cur==='all'?'':shown.length;$('#cards').style.setProperty('--rows3',Math.ceil(T.length/3));$('#cards').style.setProperty('--rows2',Math.ceil(T.length/2));
   if(cur==='all'){$('#cards').innerHTML=T.map(t=>`<button data-id="${t.id}"><b>${t.n[L]}</b><em>${t.m} ${U.min[L]}</em><strong>${t.p}</strong></button>`).join('');}
   else $('#cards').innerHTML=shown.map(t=>{const dots=t.k?`<div class="kur"><i>${'<s></s>'.repeat(Math.min(8,parseInt(t.k)))}</i>${U.kur[L]}: ${t.k} ${U.beh[L]}${t.kt?', '+t.kt[L]:''}</div>`:(t.kt?`<div class="kur">${t.kt[L]}</div>`:`<div class="kur">${U.single[L]}</div>`);const more=RES[t.id]?`<details class="more"><summary>${U.more[L]}</summary><ul>${RES[t.id][L].map(x=>`<li>${x}</li>`).join('')}</ul></details>`:'';
     return `<article class="card"><h3>${t.n[L]}</h3><div class="meta"><span>${t.m} ${U.min[L]}</span>${t.s?`<span class="season">${U.season[L]}: ${t.s[L]}</span>`:''}</div>${dots}<p>${t.d[L]}</p>${more}<div class="foot"><div class="price"><small>CHF</small>${t.p}</div><button class="ask" data-id="${t.id}">${U.ask[L]}</button></div></article>`}).join('');
@@ -923,13 +938,11 @@ document.querySelectorAll('.langs button').forEach(b=>b.onclick=()=>setLang(b.da
 /* variants for Julia to compare: hero background, skin on scroll, face map */
 const V={bg:'care',scrub:'on',face:'on',photo:'block'};try{Object.assign(V,JSON.parse(localStorage.getItem('nd-v')||'{}'))}catch(e){}
 {const q=new URLSearchParams(location.search);['bg','scrub','face','photo'].forEach(k=>{if(q.get(k))V[k]=q.get(k)})}
-function applyV(){const h=document.documentElement;Object.keys(V).forEach(k=>h.dataset[k]=V[k]);document.querySelectorAll('.vs button').forEach(b=>b.classList.toggle('on',V[b.dataset.v]===b.dataset.val));try{localStorage.setItem('nd-v',JSON.stringify(V))}catch(e){};if(V.face!=='on'&&cur.startsWith('z:'))select('all');scrubTick()}
+function applyV(){const h=document.documentElement;Object.keys(V).forEach(k=>h.dataset[k]=V[k]);document.querySelectorAll('.vs button').forEach(b=>b.classList.toggle('on',V[b.dataset.v]===b.dataset.val));try{localStorage.setItem('nd-v',JSON.stringify(V))}catch(e){};if(V.face!=='on'&&cur.startsWith('z:'))select('all')}
 document.querySelectorAll('.vs button').forEach(b=>b.onclick=()=>{V[b.dataset.v]=b.dataset.val;applyV()});
 /* skin on scroll: CSS scroll-driven where supported; elsewhere a passive listener only sets a CSS variable, scrolling itself is never touched */
-const SP=$('.scrub-pic');const NATIVE=CSS.supports('animation-timeline: view()');
-function scrubTick(){if(!SP||NATIVE||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const r=SP.getBoundingClientRect(),vh=innerHeight;const p=Math.min(1,Math.max(0,(vh*.85-r.top)/(vh*.85-(vh-r.height)/2)));SP.style.setProperty('--p',p.toFixed(3))}
-if(SP&&!NATIVE)addEventListener('scroll',()=>requestAnimationFrame(scrubTick),{passive:true});
-let start='de';const q=new URLSearchParams(location.search).get('lang');if(['de','en','ru'].includes(q))start=q;else{try{const s=localStorage.getItem('nd-l');if(s)start=s}catch(e){}}
+{const SP=$('.scrub-pic'),R=$('.ba-range');if(SP&&R){const f=()=>SP.style.setProperty('--x',R.value+'%');R.addEventListener('input',f);f()}}
+let start='de';const q=new URLSearchParams(location.search).get('lang');if(['de','en','ru'].includes(q))start=q;
 (function(){const b=$('.meet-tog'),m=$('#meetMore');if(!b||!m)return;b.onclick=()=>{const o=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',String(!o));m.hidden=o}})();
 document.querySelectorAll('.zb').forEach(b=>{const z=b.dataset.zone,on=v=>document.querySelectorAll('.fz>[data-z="'+z+'"]').forEach(e=>e.classList.toggle('hov',v));b.addEventListener('mouseenter',()=>on(true));b.addEventListener('mouseleave',()=>on(false));b.addEventListener('focus',()=>on(true));b.addEventListener('blur',()=>on(false))});
 setLang(start);applyV();setInterval(status,60000);
