@@ -96,7 +96,7 @@ html[data-l="de"] [lang]:not([lang="de"]):not(html),html[data-l="en"] [lang]:not
 .hero-bg{position:absolute;inset:0;z-index:-2;overflow:hidden;background:var(--color-river);color:var(--color-on-river)}
 .hero-bg img{width:100%;height:100%;object-fit:cover;object-position:60% 50%}
 .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--tint-2)}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:var(--gap-columns);align-items:end;padding-block:var(--space-2xl) 0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--gap-columns);align-items:end;padding-block:var(--space-2xl) 0}
 .hero-txt{max-width:600px;padding-bottom:var(--space-3xl);align-self:center}
 .hero h1{font-size:var(--text-display);line-height:1.02}
 .hero-sub{font-size:var(--text-lead);color:var(--color-on-river);margin-top:var(--space-lg);max-width:34em;opacity:.92}
@@ -105,11 +105,13 @@ html[data-l="de"] [lang]:not([lang="de"]):not(html),html[data-l="en"] [lang]:not
 .hstars{display:block;color:var(--color-accent);letter-spacing:3px;font-size:var(--text-lg);line-height:1;margin-bottom:var(--space-xs)}
 .hero-note b{font-size:var(--text-lg)}
 .hero-note b{color:var(--color-on-river);font-weight:600}
-.hero-pic{position:relative;align-self:end;z-index:var(--z-raised);margin:0 0 var(--space-xl);border-radius:var(--radius-card);overflow:hidden;box-shadow:0 24px 60px var(--tint-1);background:var(--color-paper-3)}
-.hero-pic picture{display:block}
-.hero-pic img{width:100%;height:min(440px,calc(100svh - 300px));min-height:300px;object-fit:cover;object-position:50% 18%}
-.hero-pic figcaption{background:var(--color-card);padding:var(--space-sm) var(--space-md);font-size:var(--text-xs);color:var(--color-ink-2);line-height:1.4}
-.hero-pic figcaption b{display:block;color:var(--color-ink);font-weight:600;font-size:var(--text-sm)}
+/* Tetiana */
+.meet{padding-block:var(--space-3xl) var(--space-2xl)}
+.meet-card{margin:0;display:grid;grid-template-columns:360px minmax(0,1fr);align-items:stretch;background:var(--color-card);border-radius:var(--radius-card);box-shadow:var(--shadow-card);overflow:hidden;max-width:980px;margin-inline:auto}
+.meet-card img{display:block;width:100%;height:auto;aspect-ratio:720/880}
+.meet-card figcaption{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:var(--space-md);padding:var(--space-2xl)}
+.meet-name{font-family:var(--font-display);font-size:var(--text-section);line-height:1.08;letter-spacing:var(--tracking-display);font-weight:500;color:var(--color-ink)}
+.meet-role{font-size:var(--text-lead);color:var(--color-ink-2);max-width:26em}
 @media (prefers-reduced-motion:no-preference){
   .hero-txt>*{animation:rise var(--dur-long) var(--ease-out) both}
   .hero-txt>*:nth-child(2){animation-delay:80ms}.hero-txt>*:nth-child(3){animation-delay:160ms}.hero-txt>*:nth-child(4){animation-delay:240ms}
@@ -366,10 +368,9 @@ html[data-scrub="on"] .result{padding-top:var(--space-2xl)}
 }
 @media (max-width:900px){
   :root{--gutter:24px;--section-gap:88px}
-  .hero .wrap{grid-template-columns:minmax(0,1fr) 240px;align-items:center;padding-block:var(--space-xl)}
+  .hero .wrap{padding-block:var(--space-xl)}
   .hero-txt{padding-bottom:0}
-  .hero-pic{margin:0}
-  .hero-pic img{height:auto;min-height:0;aspect-ratio:3/4}
+  .meet-card{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
   .head,.finder .head{grid-template-columns:minmax(0,1fr)}
   .chooser{flex-direction:column;align-items:flex-start}
   .chooser .k{padding:var(--space-2xs) 0 0 var(--space-xs)}
@@ -393,9 +394,8 @@ html[data-scrub="on"] .result{padding-top:var(--space-2xl)}
   .hero-cta .btn{width:100%}
   .hero{min-height:0}
   .hero .wrap{grid-template-columns:minmax(0,1fr);padding-block:var(--space-md) var(--space-xl);gap:var(--space-lg)}
-  .hero-pic{order:-1;display:grid;grid-template-columns:120px minmax(0,1fr);align-items:center;background:var(--color-card)}
-  .hero-pic img{aspect-ratio:1/1;height:120px;width:120px;min-height:0;object-position:50% 50%}
-  .hero-pic figcaption{padding:var(--space-sm) var(--space-md)}
+  .meet-card{grid-template-columns:minmax(0,1fr)}
+  .meet-card figcaption{padding:var(--space-lg)}
   .menu nav{position:fixed;left:var(--space-md);right:var(--space-md);top:calc(var(--header-h) + var(--space-xs));min-width:0}
   .dock{display:flex;position:fixed;left:var(--space-md);right:var(--space-md);bottom:var(--space-md);z-index:var(--z-sticky-nav);box-shadow:var(--shadow-card);transition:opacity var(--dur-short) var(--ease-out),transform var(--dur-short) var(--ease-out)}
   .js .dock.off{opacity:0;transform:translateY(16px);pointer-events:none}
@@ -462,9 +462,18 @@ html[data-scrub="on"] .result{padding-top:var(--space-2xl)}
       </div>
       <p class="hero-note"><span class="hstars" aria-hidden="true">★★★★★</span><span lang="de"><b>5,0</b> bei 66 Bewertungen auf Treatwell, über 12 Jahre Erfahrung, Beratung auf Deutsch, Englisch und Russisch</span><span lang="en"><b>5.0</b> from 66 reviews on Treatwell, over 12 years of experience, consultations in German, English and Russian</span><span lang="ru"><b>5,0</b> по 66 отзывам на Treatwell, больше 12 лет опыта, консультации на немецком, английском и русском</span></p>
     </div>
-    <figure class="hero-pic">
-      <picture><source media="(max-width:640px)" srcset="img/tetiana-face.jpg" width="320" height="320"><img src="img/tetiana-hero.jpg" alt="Tetiana Shevchuk im Behandlungsraum" data-a="alt" data-en="Tetiana Shevchuk in her treatment room" data-ru="Татьяна Шевчук в кабинете" width="720" height="880"></picture>
-      <figcaption><b><span lang="de">Tetiana Shevchuk</span><span lang="en">Tetiana Shevchuk</span><span lang="ru">Татьяна Шевчук</span></b><span lang="de">Dermokosmetologin, Hochschulstudium in Pharmakologie</span><span lang="en">Dermo-cosmetologist, university degree in pharmacology</span><span lang="ru">Дермокосметолог, высшее медицинское образование (фармакология)</span></figcaption>
+  </div>
+</section>
+
+<section class="meet" id="tetiana" aria-label="Tetiana Shevchuk">
+  <div class="wrap">
+    <figure class="meet-card">
+      <img src="img/tetiana-hero.jpg" alt="Tetiana Shevchuk im Behandlungsraum" data-a="alt" data-en="Tetiana Shevchuk in her treatment room" data-ru="Татьяна Шевчук в кабинете" width="720" height="880">
+      <figcaption>
+        <b class="meet-name"><span lang="de">Tetiana Shevchuk</span><span lang="en">Tetiana Shevchuk</span><span lang="ru">Татьяна Шевчук</span></b>
+        <span class="meet-role"><span lang="de">Dermokosmetologin, Hochschulstudium in Pharmakologie</span><span lang="en">Dermo-cosmetologist, university degree in pharmacology</span><span lang="ru">Дермокосметолог, высшее медицинское образование (фармакология)</span></span>
+        <a class="btn btn-soft" href="#ueber"><span lang="de">Mehr über Tetiana</span><span lang="en">More about Tetiana</span><span lang="ru">Подробнее о Татьяне</span></a>
+      </figcaption>
     </figure>
   </div>
 </section>
