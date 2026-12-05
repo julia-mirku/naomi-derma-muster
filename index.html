@@ -359,6 +359,15 @@ html[data-scrub="on"] .result{padding-top:var(--space-2xl)}
   .s-l1,.s-l2{opacity:1}.s-l2{left:calc(50% + var(--space-md))}
 }
 
+/* photo variant: framed in hero */
+.hero-pic{display:none;margin:0;align-self:center;background:oklch(96.5% .018 85);padding:14px 14px 0;border-radius:var(--radius-card);box-shadow:0 24px 60px var(--tint-1)}
+.hero-mat{border-radius:calc(var(--radius-card) - 8px);overflow:hidden;box-shadow:inset 0 0 0 1px oklch(85% .03 80)}
+.hero-mat img{display:block;width:100%;height:auto;aspect-ratio:720/880}
+.hero-pic figcaption{padding:var(--space-sm) var(--space-2xs) var(--space-md);font-size:var(--text-xs);color:oklch(42% .035 70);line-height:1.4}
+.hero-pic figcaption b{display:block;color:oklch(30% .04 60);font-weight:600;font-size:var(--text-sm)}
+html[data-photo="frame"] .hero-pic{display:block}
+html[data-photo="frame"] .hero .wrap{grid-template-columns:minmax(0,1fr) 320px}
+html[data-photo="frame"] .meet{display:none}
 /* responsive */
 @media (max-width:1100px){
   .nav{display:none}
@@ -371,6 +380,7 @@ html[data-scrub="on"] .result{padding-top:var(--space-2xl)}
   .hero .wrap{padding-block:var(--space-xl)}
   .hero-txt{padding-bottom:0}
   .meet-card{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+  html[data-photo="frame"] .hero .wrap{grid-template-columns:minmax(0,1fr) 240px;align-items:center}
   .head,.finder .head{grid-template-columns:minmax(0,1fr)}
   .chooser{flex-direction:column;align-items:flex-start}
   .chooser .k{padding:var(--space-2xs) 0 0 var(--space-xs)}
@@ -395,6 +405,9 @@ html[data-scrub="on"] .result{padding-top:var(--space-2xl)}
   .hero{min-height:0}
   .hero .wrap{grid-template-columns:minmax(0,1fr);padding-block:var(--space-md) var(--space-xl);gap:var(--space-lg)}
   .meet-card{grid-template-columns:minmax(0,1fr)}
+  html[data-photo="frame"] .hero .wrap{grid-template-columns:minmax(0,1fr)}
+  html[data-photo="frame"] .hero-pic{order:-1;display:grid;grid-template-columns:112px minmax(0,1fr);align-items:center;gap:var(--space-md);padding:10px}
+  .hero-pic figcaption{padding:0}
   .meet-card figcaption{padding:var(--space-lg)}
   .menu nav{position:fixed;left:var(--space-md);right:var(--space-md);top:calc(var(--header-h) + var(--space-xs));min-width:0}
   .dock{display:flex;position:fixed;left:var(--space-md);right:var(--space-md);bottom:var(--space-md);z-index:var(--z-sticky-nav);box-shadow:var(--shadow-card);transition:opacity var(--dur-short) var(--ease-out),transform var(--dur-short) var(--ease-out)}
@@ -417,6 +430,7 @@ html[data-scrub="on"] .result{padding-top:var(--space-2xl)}
 <div class="draft"><span lang="de">Website-Entwurf von <b><a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a></b>, nur zur Ansicht. Gefällt er Ihnen? Wir stellen ihn unter Ihrer eigenen Adresse online.</span><span lang="en">Website draft by <b><a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a></b>, preview only. Like it? We’ll put it online at your own web address.</span><span lang="ru">Черновик сайта от <b><a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a></b>, только для просмотра. Нравится? Разместим его в интернете под вашим собственным адресом.</span>
 <div class="variants" role="group" aria-label="Varianten zum Vergleichen" data-a="aria-label" data-en="Variants to compare" data-ru="Варианты для сравнения">
   <div class="vs"><span class="vs-k"><span lang="de">Hintergrund oben</span><span lang="en">Top background</span><span lang="ru">Фон первого экрана</span></span><button type="button" data-v="bg" data-val="care"><span lang="de">Hautpflege</span><span lang="en">Skincare</span><span lang="ru">Уход за кожей</span></button><button type="button" data-v="bg" data-val="river"><span lang="de">Fluss</span><span lang="en">River</span><span lang="ru">Река</span></button></div>
+  <div class="vs"><span class="vs-k"><span lang="de">Foto Tetiana</span><span lang="en">Tetiana’s photo</span><span lang="ru">Фото Тетианы</span></span><button type="button" data-v="photo" data-val="block"><span lang="de">eigener Block</span><span lang="en">own section</span><span lang="ru">отдельный блок</span></button><button type="button" data-v="photo" data-val="frame"><span lang="de">oben im Rahmen</span><span lang="en">top, framed</span><span lang="ru">наверху в рамке</span></button></div>
   <div class="vs"><span class="vs-k"><span lang="de">Haut beim Scrollen</span><span lang="en">Skin on scroll</span><span lang="ru">Кожа при прокрутке</span></span><button type="button" data-v="scrub" data-val="on"><span lang="de">an</span><span lang="en">on</span><span lang="ru">вкл</span></button><button type="button" data-v="scrub" data-val="off"><span lang="de">aus</span><span lang="en">off</span><span lang="ru">выкл</span></button></div>
   <div class="vs"><span class="vs-k"><span lang="de">Gesichtskarte</span><span lang="en">Face map</span><span lang="ru">Схема лица</span></span><button type="button" data-v="face" data-val="on"><span lang="de">an</span><span lang="en">on</span><span lang="ru">вкл</span></button><button type="button" data-v="face" data-val="off"><span lang="de">aus</span><span lang="en">off</span><span lang="ru">выкл</span></button></div>
 </div></div>
@@ -462,6 +476,10 @@ html[data-scrub="on"] .result{padding-top:var(--space-2xl)}
       </div>
       <p class="hero-note"><span class="hstars" aria-hidden="true">★★★★★</span><span lang="de"><b>5,0</b> bei 66 Bewertungen auf Treatwell, über 12 Jahre Erfahrung, Beratung auf Deutsch, Englisch und Russisch</span><span lang="en"><b>5.0</b> from 66 reviews on Treatwell, over 12 years of experience, consultations in German, English and Russian</span><span lang="ru"><b>5,0</b> по 66 отзывам на Treatwell, больше 12 лет опыта, консультации на немецком, английском и русском</span></p>
     </div>
+    <figure class="hero-pic">
+      <div class="hero-mat"><img src="img/tetiana-hero.jpg" alt="Tetiana Shevchuk im Behandlungsraum" data-a="alt" data-en="Tetiana Shevchuk in her treatment room" data-ru="Татьяна Шевчук в кабинете" width="720" height="880"></div>
+      <figcaption><b><span lang="de">Tetiana Shevchuk</span><span lang="en">Tetiana Shevchuk</span><span lang="ru">Татьяна Шевчук</span></b><span lang="de">Dermokosmetologin, Hochschulstudium in Pharmakologie</span><span lang="en">Dermo-cosmetologist, university degree in pharmacology</span><span lang="ru">Дермокосметолог, высшее медицинское образование (фармакология)</span></figcaption>
+    </figure>
   </div>
 </section>
 
@@ -820,8 +838,8 @@ $('#send').onclick=()=>{const id=$('#fTreat').value;const t=T.find(x=>x.id===id)
 $('#close').onclick=()=>$('#modal').classList.remove('on');$('#modal').onclick=e=>{if(e.target.id==='modal')$('#modal').classList.remove('on')};
 document.querySelectorAll('.langs button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
 /* variants for Julia to compare: hero background, skin on scroll, face map */
-const V={bg:'care',scrub:'on',face:'on'};try{Object.assign(V,JSON.parse(localStorage.getItem('nd-v')||'{}'))}catch(e){}
-{const q=new URLSearchParams(location.search);['bg','scrub','face'].forEach(k=>{if(q.get(k))V[k]=q.get(k)})}
+const V={bg:'care',scrub:'on',face:'on',photo:'block'};try{Object.assign(V,JSON.parse(localStorage.getItem('nd-v')||'{}'))}catch(e){}
+{const q=new URLSearchParams(location.search);['bg','scrub','face','photo'].forEach(k=>{if(q.get(k))V[k]=q.get(k)})}
 function applyV(){const h=document.documentElement;Object.keys(V).forEach(k=>h.dataset[k]=V[k]);document.querySelectorAll('.vs button').forEach(b=>b.classList.toggle('on',V[b.dataset.v]===b.dataset.val));try{localStorage.setItem('nd-v',JSON.stringify(V))}catch(e){};if(V.face!=='on'&&cur.startsWith('z:'))select('all');scrubTick()}
 document.querySelectorAll('.vs button').forEach(b=>b.onclick=()=>{V[b.dataset.v]=b.dataset.val;applyV()});
 /* skin on scroll: CSS scroll-driven where supported; elsewhere a passive listener only sets a CSS variable, scrolling itself is never touched */
