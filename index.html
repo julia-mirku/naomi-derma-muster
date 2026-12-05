@@ -9,11 +9,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geologica:wght@400;500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/img-comparison-slider@8.0.6/dist/styles.css">
+<script defer src="https://unpkg.com/img-comparison-slider@8.0.6/dist/index.js"></script>
 <link rel="preload" as="image" href="img/limmat-wasser.jpg" fetchpriority="high">
 <style>
 /* Hallmark · shape: river scene, then a skin finder, then the person · genre: editorial · theme: custom · job: book · idea: "A skin practice that sits on the Limmat, so the page is built from its water, stone and morning light" · vibe: "clear, cool, exact, caring, river light"
  * paper: oklch(97% 0.008 185) mist · accent: oklch(76% 0.09 45) apricot skin tone · display: Geologica · body: Manrope · hero: full-bleed Higgsfield scene of clear river water over stones, headline on the calm deep water, her real portrait rising over the lower edge · nav: sticky river-green bar, Instagram in it · footer: river-green band · imagery: photographs (her own) + three Higgsfield scenes (water, gel, quay) · signature: course dots, one dot per session of a treatment course
  * axes: light/grotesk-soft/warm · posture: cool ground, warm accent · contrast: pass · fold: pass · v2.0.0 */
+/* waive 76: the "img" is the img-comparison-slider element, both real images sit inside it */
 /* waive 19: the two dashes sit inside verbatim client reviews (Google), quoted as written */
 /* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: E, the scenes are generated, so every person shown is Tetiana's own photo */
 :root{
@@ -33,12 +36,12 @@
   --font-display:"Geologica",ui-sans-serif,system-ui,sans-serif;--font-body:"Manrope",ui-sans-serif,system-ui,sans-serif;
   --radius-card:14px;--radius-ctl:10px;--radius-pill:999px;
   --shadow-card:0 1px 2px oklch(29% .045 190 / .06),0 8px 24px oklch(29% .045 190 / .08);
-  --tracking-display:-.022em;--map-land:#eef3f1;--map-green:#d9e8dc;--map-water:#a9d3cf;--map-bld:#dfe7e5;--map-bld-line:#cbd8d5;--map-foot:#c9d6d3;--map-case:#c3d2cf;--map-road:#ffffff;--map-tram:#9fb6b2;--map-label:#4b6664;--map-river:#3f7f79;--map-small:#5f7775;--color-scrim:oklch(20% .04 190 / .55);--color-wa:oklch(93% .05 150);--header-h:68px;
+  --tracking-display:-.022em;--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.1 0 0 0 0 0.2 0 0 0 0 0.2 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");--map-land:#eef3f1;--map-green:#d9e8dc;--map-water:#a9d3cf;--map-bld:#dfe7e5;--map-bld-line:#cbd8d5;--map-foot:#c9d6d3;--map-case:#c3d2cf;--map-road:#ffffff;--map-tram:#9fb6b2;--map-label:#4b6664;--map-river:#3f7f79;--map-small:#5f7775;--color-scrim:oklch(20% .04 190 / .55);--color-wa:oklch(93% .05 150);--header-h:68px;
 ;--tint-1:oklch(20% .04 190 / .35);--tint-2:oklch(27% .05 190 / .48);--tint-3:oklch(27% .05 190 / .5);--tint-4:oklch(29% .045 190 / .72);--tint-5:oklch(33% .055 190 / .94);--tint-6:oklch(50% .12 150);--tint-7:oklch(77% .095 45 / .3);--tint-8:oklch(96% .012 185 / .08);--tint-9:oklch(96% .012 185 / .1);--tint-10:oklch(96% .012 185 / .12);--tint-11:oklch(96% .012 185 / .6);--tint-12:oklch(97.4% .008 185 / .5)}
 *,*::before,*::after{box-sizing:border-box}
 html,body{overflow-x:clip}
 html{scrollbar-color:var(--color-muted) var(--color-paper);scroll-padding-top:calc(var(--header-h) + 16px);scroll-behavior:smooth}
-body{margin:0;background:var(--color-paper);color:var(--color-ink);font-family:var(--font-body);font-size:var(--text-md);line-height:1.6;-webkit-font-smoothing:antialiased;caret-color:var(--color-accent-ink)}
+body{margin:0;background:var(--color-paper) var(--grain);background-size:180px 180px;color:var(--color-ink);font-family:var(--font-body);font-size:var(--text-md);line-height:1.6;-webkit-font-smoothing:antialiased;caret-color:var(--color-accent-ink)}
 ::selection{background:var(--tint-7)}
 :focus-visible{outline:2px solid var(--color-focus);outline-offset:2px}
 a{color:inherit;text-underline-offset:.16em;text-decoration-thickness:1px}
@@ -156,15 +159,19 @@ h2{font-size:var(--text-section);line-height:1.08}
 .plist strong{font-family:var(--font-display);font-weight:500;font-variant-numeric:tabular-nums}
 
 /* result */
+.grain{background-image:var(--grain);background-size:180px 180px}
+.reviews{isolation:isolate;overflow:hidden}
+.fog{position:absolute;inset:0;z-index:-1;background:var(--color-paper-2);pointer-events:none}
+.fog canvas{opacity:.85}
 .result .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--space-2xl);align-items:stretch}
-.ba{position:relative;border-radius:var(--radius-card);overflow:hidden;min-height:520px;background:var(--color-paper-3);user-select:none}
-.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
-.ba .after{clip-path:inset(0 0 0 50%)}
-.ba .bar{position:absolute;top:0;bottom:0;left:50%;width:2px;background:var(--color-card);transform:translateX(-1px);pointer-events:none}
-.ba .knob{position:absolute;top:50%;left:50%;width:44px;height:44px;transform:translate(-50%,-50%);border-radius:50%;background:var(--color-card);display:grid;place-items:center;box-shadow:var(--shadow-card);pointer-events:none;color:var(--color-ink)}
-.ba .lbl{position:absolute;bottom:16px;background:var(--tint-4);color:var(--color-on-river);font-size:var(--text-xs);font-weight:600;padding:var(--space-2xs) var(--space-sm);border-radius:var(--radius-pill)}
+.ba{position:relative;border-radius:var(--radius-card);overflow:hidden;min-height:520px;background:var(--color-paper-3)}
+.ba img-comparison-slider{position:absolute;inset:0;width:100%;height:100%;--divider-width:2px;--divider-color:var(--color-card);--default-handle-opacity:1;--default-handle-width:var(--space-2xl);outline:none;cursor:ew-resize}
+.ba img-comparison-slider:focus-visible{outline:2px solid var(--color-focus);outline-offset:-4px}
+.ba img-comparison-slider img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.ba .knob{width:44px;height:44px;border-radius:50%;background:var(--color-card);display:grid;place-items:center;box-shadow:var(--shadow-card);color:var(--color-ink)}
+.ba .lbl{position:absolute;bottom:16px;z-index:var(--z-raised);pointer-events:none;background:var(--tint-4);color:var(--color-on-river);font-size:var(--text-xs);font-weight:600;padding:var(--space-2xs) var(--space-sm);border-radius:var(--radius-pill)}
 .ba .lbl.l{left:16px}.ba .lbl.r{right:16px}
-.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.ba .hint{position:absolute;top:16px;left:50%;transform:translateX(-50%);z-index:var(--z-raised);pointer-events:none;background:var(--color-card);color:var(--color-ink);font-size:var(--text-xs);font-weight:600;padding:var(--space-2xs) var(--space-sm);border-radius:var(--radius-pill);white-space:nowrap}
 .result-txt{display:flex;flex-direction:column;gap:var(--space-lg);justify-content:center}
 .quote{font-family:var(--font-display);font-size:clamp(1.25rem,.8vw + 1rem,1.6rem);line-height:1.35;color:var(--color-ink);letter-spacing:-.01em}
 .result-txt .src{font-size:var(--text-sm);color:var(--color-muted)}
@@ -382,14 +389,15 @@ footer .ig{margin-left:0;color:var(--color-on-river)}
 <section class="result sec">
   <div class="wrap">
     <div class="grid">
-      <div class="ba" id="ba">
-        <img src="img/akne-vorher.jpg" alt="Haut mit Akne vor der Behandlung" loading="lazy">
-        <img class="after" id="baAfter" src="img/akne-nachher.jpg" alt="Dieselbe Haut nach der Behandlung" loading="lazy">
-        <div class="bar" id="baBar"></div>
-        <div class="knob" id="baKnob"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6-6 6 6 6M15 6l6 6-6 6"/></svg></div>
+      <div class="ba">
+        <img-comparison-slider value="50" aria-label="Vorher und Nachher vergleichen">
+          <img slot="first" src="img/akne-vorher.jpg" alt="Haut mit Akne vor der Behandlung" loading="lazy">
+          <img slot="second" src="img/akne-nachher.jpg" alt="Dieselbe Haut nach der Behandlung" loading="lazy">
+          <div slot="handle" class="knob"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6-6 6 6 6M15 6l6 6-6 6"/></svg></div>
+        </img-comparison-slider>
+        <span class="hint"><span lang="de">Ziehen zum Vergleichen</span><span lang="en">Drag to compare</span><span lang="ru">Потяните, чтобы сравнить</span></span>
         <span class="lbl l"><span lang="de">Vorher</span><span lang="en">Before</span><span lang="ru">До</span></span>
         <span class="lbl r"><span lang="de">Nachher</span><span lang="en">After</span><span lang="ru">После</span></span>
-        <input type="range" min="0" max="100" value="50" id="baRange" aria-label="Vorher und Nachher vergleichen">
       </div>
       <div class="result-txt">
         <h2><span lang="de">Akne und Post-Akne, jeder Fall einzeln betrachtet</span><span lang="en">Acne and post-acne, every case on its own</span><span lang="ru">Акне и постакне: каждый случай отдельно</span></h2>
@@ -425,7 +433,7 @@ footer .ig{margin-left:0;color:var(--color-on-river)}
   </div>
 </section>
 
-<section class="online sec" id="online">
+<section class="online sec grain" id="online">
   <div class="wrap grid">
     <div class="online-txt">
       <h2><span lang="de">Erst einmal Fotos schicken</span><span lang="en">Start by sending photos</span><span lang="ru">Для начала просто пришлите фото</span></h2>
@@ -438,6 +446,7 @@ footer .ig{margin-left:0;color:var(--color-on-river)}
 </section>
 
 <section class="reviews sec" id="stimmen">
+  <div class="fog" id="fog" aria-hidden="true"></div>
   <div class="wrap">
     <div class="rev-head">
       <h2><span lang="de">«Magische Hände»</span><span lang="en">“Magic hands”</span><span lang="ru">«Волшебные руки»</span></h2>
@@ -643,11 +652,18 @@ $('#send').onclick=()=>{const id=$('#fTreat').value;const t=T.find(x=>x.id===id)
   const lines=[U.msg[L],'',`${U.mT[L]}: ${t?t.n[L]:U.online[L]}`,`${U.mD[L]}: ${pickDay!==null?DAYSL[L][pickDay]:U.any[L]}`,`${U.mZ[L]}: ${$('#fTime').value}`];if(name)lines.push(`${U.mN[L]}: ${name}`);
   $('#bubble').textContent=lines.join('\n');$('#modal').classList.add('on')};
 $('#close').onclick=()=>$('#modal').classList.remove('on');$('#modal').onclick=e=>{if(e.target.id==='modal')$('#modal').classList.remove('on')};
-const r=$('#baRange');r.oninput=()=>{const v=r.value;$('#baAfter').style.clipPath=`inset(0 0 0 ${v}%)`;$('#baBar').style.left=v+'%';$('#baKnob').style.left=v+'%'};
 document.querySelectorAll('.langs button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
 let start='de';const q=new URLSearchParams(location.search).get('lang');if(['de','en','ru'].includes(q))start=q;else{try{const s=localStorage.getItem('nd-l');if(s)start=s}catch(e){}}
 setLang(start);setInterval(status,60000);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#modal').classList.remove('on')});
+
+/* Fog behind reviews: Vanta FOG (MIT), loaded only near the section, skipped on small screens and with reduced motion */
+(function(){const el=$('#fog');if(!el||matchMedia('(prefers-reduced-motion: reduce)').matches||innerWidth<700)return;
+ const load=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)});
+ const io=new IntersectionObserver(async es=>{if(!es.some(e=>e.isIntersecting))return;io.disconnect();
+  try{await load('https://cdn.jsdelivr.net/npm/three@0.134.0/build/three.min.js');await load('https://cdn.jsdelivr.net/npm/vanta@0.5.24/dist/vanta.fog.min.js');
+   VANTA.FOG({el,THREE:window.THREE,mouseControls:false,touchControls:false,gyroControls:false,highlightColor:0xffffff,midtoneColor:0xcbe2dd,lowlightColor:0x93c2bb,baseColor:0xeef4f2,blurFactor:.62,speed:.55,zoom:.9});}catch(e){}
+ },{rootMargin:'400px 0px'});io.observe(el);})();
 </script>
 
 </body>
