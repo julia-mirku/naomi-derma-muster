@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geologica:wght@400;500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="img/limmat-wasser.jpg" fetchpriority="high">
+<link rel="preload" as="image" href="img/pflege.jpg" fetchpriority="high">
 <style>
 /* Hallmark · shape: river scene, then a skin finder, then the person · genre: editorial · theme: custom · job: book · idea: "A skin practice that sits on the Limmat, so the page is built from its water, stone and morning light" · vibe: "clear, cool, exact, caring, river light"
  * paper: oklch(97% 0.008 185) mist · accent: oklch(76% 0.09 45) apricot skin tone · display: Geologica · body: Manrope · hero: full-bleed Higgsfield scene of clear river water over stones, headline on the calm deep water, her real portrait rising over the lower edge · nav: sticky river-green bar, Instagram in it · footer: river-green band · imagery: photographs (her own) + three Higgsfield scenes (water, gel, quay) · signature: course dots, one dot per session of a treatment course
@@ -308,6 +308,55 @@ footer .ig{margin-left:0;color:var(--color-on-river);min-height:44px}
 .bubble{background:var(--color-wa);border-radius:12px 12px 12px 4px;padding:var(--space-sm) var(--space-md);white-space:pre-line;font-size:var(--text-sm)}
 .modal .note-s{font-size:var(--text-xs);color:var(--color-muted)}
 
+
+@property --p{syntax:"<number>";inherits:true;initial-value:0}
+/* variant switches (draft only) */
+.variants{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--space-xs) var(--space-lg);margin-top:var(--space-xs)}
+.vs{display:flex;align-items:center;gap:var(--space-2xs)}
+.vs-k{color:var(--color-on-river-2);margin-right:var(--space-2xs)}
+.vs button{border:0;background:var(--tint-9);color:var(--color-on-river);font:inherit;font-weight:600;min-height:32px;padding:0 var(--space-sm);border-radius:var(--radius-pill);cursor:pointer}
+.vs button.on{background:var(--color-accent);color:var(--color-ink)}
+.hero-bg .bg-care{display:none;object-position:70% 50%}
+html[data-bg="care"] .hero-bg .bg-care{display:block}
+html[data-bg="care"] .hero-bg .bg-river{display:none}
+/* face map */
+.face{display:none;position:relative;margin:0;width:220px;flex:none;aspect-ratio:240/300}
+html[data-face="on"] .face{display:block}
+.face svg{width:100%;height:100%}
+.fl path{fill:none;stroke:var(--color-ink-2);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.fz>*{fill:var(--color-accent);opacity:0;transition:opacity var(--dur-short) var(--ease-out)}
+.fz>.on{opacity:.45}
+.zb{position:absolute;transform:translate(-50%,-50%);border:0;background:var(--color-card);color:var(--color-ink);box-shadow:var(--shadow-card);font:inherit;font-size:var(--text-xs);font-weight:600;min-height:32px;padding:0 var(--space-sm);border-radius:var(--radius-pill);cursor:pointer;white-space:nowrap;transition:background-color var(--dur-short) var(--ease-out)}
+.zb:hover{background:var(--color-paper-2)}
+.zb.on{background:var(--color-river);color:var(--color-on-river)}
+.face-hint{display:none;font-size:var(--text-sm);color:var(--color-muted);padding-left:var(--space-sm)}
+html[data-face="on"] .face-hint{display:block}
+html[data-face="on"] .chooser{flex-direction:row;align-items:center;gap:var(--space-lg)}
+.chooser-r{display:flex;flex-direction:column;gap:var(--space-2xs);min-width:0}
+/* skin on scroll */
+.scrub{display:none;padding-block:var(--space-3xl) 0}
+html[data-scrub="on"] .scrub{display:block}
+html[data-scrub="on"] .result{padding-top:var(--space-2xl)}
+.scrub-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--space-2xl);align-items:stretch}
+.scrub-txt{display:flex;flex-direction:column;gap:var(--space-lg);justify-content:center;padding-block:var(--space-xl)}
+.scrub-note{font-size:var(--text-xs);color:var(--color-muted)}
+.scrub-pic{position:relative;margin:0;border-radius:var(--radius-card);overflow:hidden;min-height:420px;background:var(--color-paper-3);--p:0}
+.scrub-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.scrub-pic .s-b{opacity:var(--p)}
+.s-l{position:absolute;bottom:var(--space-md);left:var(--space-md);background:var(--tint-4);color:var(--color-on-river);font-size:var(--text-xs);font-weight:600;padding:var(--space-2xs) var(--space-sm);border-radius:var(--radius-pill)}
+.s-l1{opacity:calc(1 - var(--p))}.s-l2{opacity:var(--p)}
+@supports (animation-timeline: view()){
+  @media (prefers-reduced-motion:no-preference){
+    .scrub-pic{animation:clear linear both;animation-timeline:view();animation-range:entry 60% cover 62%}
+    @keyframes clear{from{--p:0}to{--p:1}}
+  }
+}
+@media (prefers-reduced-motion:reduce){
+  .scrub-pic{aspect-ratio:2/1}
+  .scrub-pic img{width:50%}.scrub-pic .s-b{left:50%;opacity:1}
+  .s-l1,.s-l2{opacity:1}.s-l2{left:calc(50% + var(--space-md))}
+}
+
 /* responsive */
 @media (max-width:1100px){
   .nav{display:none}
@@ -324,7 +373,9 @@ footer .ig{margin-left:0;color:var(--color-on-river);min-height:44px}
   .head,.finder .head{grid-template-columns:minmax(0,1fr)}
   .chooser{flex-direction:column;align-items:flex-start}
   .chooser .k{padding:var(--space-2xs) 0 0 var(--space-xs)}
-  .result .grid,.about .grid,.online .grid,.book-grid{grid-template-columns:minmax(0,1fr)}
+  .result .grid,.about .grid,.online .grid,.book-grid,.scrub-grid{grid-template-columns:minmax(0,1fr)}
+  html[data-face="on"] .chooser{flex-direction:column;align-items:center}
+  .scrub-pic{min-height:0;aspect-ratio:1/1}
   .about-pic{min-height:420px}
   .about-pic img{object-position:80% 20%}
   .online-pic{min-height:320px}
@@ -363,7 +414,12 @@ footer .ig{margin-left:0;color:var(--color-on-river);min-height:44px}
 </style>
 </head>
 <body>
-<div class="draft"><span lang="de">Website-Entwurf von <b><a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a></b>, nur zur Ansicht. Gefällt er Ihnen? Wir stellen ihn unter Ihrer eigenen Adresse online.</span><span lang="en">Website draft by <b><a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a></b>, preview only. Like it? We’ll put it online at your own web address.</span><span lang="ru">Черновик сайта от <b><a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a></b>, только для просмотра. Нравится? Разместим его в интернете под вашим собственным адресом.</span></div>
+<div class="draft"><span lang="de">Website-Entwurf von <b><a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a></b>, nur zur Ansicht. Gefällt er Ihnen? Wir stellen ihn unter Ihrer eigenen Adresse online.</span><span lang="en">Website draft by <b><a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a></b>, preview only. Like it? We’ll put it online at your own web address.</span><span lang="ru">Черновик сайта от <b><a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a></b>, только для просмотра. Нравится? Разместим его в интернете под вашим собственным адресом.</span>
+<div class="variants" role="group" aria-label="Varianten zum Vergleichen" data-a="aria-label" data-en="Variants to compare" data-ru="Варианты для сравнения">
+  <div class="vs"><span class="vs-k"><span lang="de">Hintergrund oben</span><span lang="en">Top background</span><span lang="ru">Фон первого экрана</span></span><button type="button" data-v="bg" data-val="care"><span lang="de">Hautpflege</span><span lang="en">Skincare</span><span lang="ru">Уход за кожей</span></button><button type="button" data-v="bg" data-val="river"><span lang="de">Fluss</span><span lang="en">River</span><span lang="ru">Река</span></button></div>
+  <div class="vs"><span class="vs-k"><span lang="de">Haut beim Scrollen</span><span lang="en">Skin on scroll</span><span lang="ru">Кожа при прокрутке</span></span><button type="button" data-v="scrub" data-val="on"><span lang="de">an</span><span lang="en">on</span><span lang="ru">вкл</span></button><button type="button" data-v="scrub" data-val="off"><span lang="de">aus</span><span lang="en">off</span><span lang="ru">выкл</span></button></div>
+  <div class="vs"><span class="vs-k"><span lang="de">Gesichtskarte</span><span lang="en">Face map</span><span lang="ru">Схема лица</span></span><button type="button" data-v="face" data-val="on"><span lang="de">an</span><span lang="en">on</span><span lang="ru">вкл</span></button><button type="button" data-v="face" data-val="off"><span lang="de">aus</span><span lang="en">off</span><span lang="ru">выкл</span></button></div>
+</div></div>
 
 <header class="top">
   <div class="wrap">
@@ -395,7 +451,7 @@ footer .ig{margin-left:0;color:var(--color-on-river);min-height:44px}
 
 <main id="top">
 <section class="hero">
-  <div class="hero-bg"><img src="img/limmat-wasser.jpg" alt="" width="2400" height="1088" fetchpriority="high"></div>
+  <div class="hero-bg"><img class="bg-river" src="img/limmat-wasser.jpg" alt="" width="2400" height="1088"><img class="bg-care" src="img/pflege.jpg" alt="" width="2400" height="1340" fetchpriority="high"></div>
   <div class="wrap">
     <div class="hero-txt">
       <h1><span lang="de">Hautqualität ohne Injektionen</span><span lang="en">Better skin without injections</span><span lang="ru">Качество кожи без инъекций</span></h1>
@@ -422,8 +478,21 @@ footer .ig{margin-left:0;color:var(--color-on-river);min-height:44px}
     </div>
     <div class="skin">
       <div class="panel chooser">
+        <figure class="face" aria-label="Gesichtskarte" data-a="aria-label" data-en="Face map" data-ru="Схема лица">
+          <svg viewBox="0 0 240 300" aria-hidden="true">
+            <g class="fz"><ellipse data-z="stirn" cx="120" cy="66" rx="50" ry="20"/><ellipse data-z="augen" cx="93" cy="114" rx="19" ry="9"/><ellipse data-z="augen" cx="147" cy="114" rx="19" ry="9"/><ellipse data-z="wangen" cx="82" cy="152" rx="18" ry="22"/><ellipse data-z="wangen" cx="158" cy="152" rx="18" ry="22"/><path data-z="hals" d="M96 214 L94 258 Q120 270 146 258 L144 214 Q120 226 96 214Z"/></g>
+            <g class="fl"><path d="M58 112 Q52 40 120 30 Q188 40 182 112"/><path d="M58 112 Q60 170 92 200 Q120 224 148 200 Q180 170 182 112"/><path d="M96 214 L94 258 M144 214 L146 258"/><path d="M94 258 Q60 266 30 296 M146 258 Q180 266 210 296"/><path d="M76 100 Q92 92 108 98 M132 98 Q148 92 164 100"/><path d="M78 115 Q93 106 108 115 Q93 122 78 115Z M132 115 Q147 106 162 115 Q147 122 132 115Z"/><path d="M120 112 L114 158 Q120 163 128 158"/><path d="M102 182 Q120 176 138 182 Q120 192 102 182Z"/><path d="M58 112 Q44 70 70 44 M182 112 Q196 70 170 44"/></g>
+          </svg>
+          <button type="button" class="zb" data-zone="stirn" style="left:50%;top:21%"><span lang="de">Stirn</span><span lang="en">Forehead</span><span lang="ru">Лоб</span></button>
+          <button type="button" class="zb" data-zone="augen" style="left:73%;top:36%"><span lang="de">Augen</span><span lang="en">Eyes</span><span lang="ru">Глаза</span></button>
+          <button type="button" class="zb" data-zone="wangen" style="left:26%;top:52%"><span lang="de">Wangen</span><span lang="en">Cheeks</span><span lang="ru">Щёки</span></button>
+          <button type="button" class="zb" data-zone="hals" style="left:50%;top:80%"><span lang="de">Hals und Dekolleté</span><span lang="en">Neck and décolleté</span><span lang="ru">Шея и декольте</span></button>
+        </figure>
+        <div class="chooser-r">
         <span class="k"><span lang="de">Ihr Anliegen</span><span lang="en">Your concern</span><span lang="ru">Что беспокоит</span></span>
         <div class="legend" id="chips"></div>
+        <p class="face-hint"><span lang="de">Oder tippen Sie auf eine Zone im Gesicht.</span><span lang="en">Or tap a zone on the face.</span><span lang="ru">Или нажмите на зону лица.</span></p>
+        </div>
       </div>
       <div class="note-row">
         <div class="note" id="note"></div>
@@ -432,6 +501,22 @@ footer .ig{margin-left:0;color:var(--color-on-river);min-height:44px}
       <div class="cards" id="cards"></div>
       <button class="btn btn-soft more-all" id="moreAll" type="button" hidden></button>
     </div>
+  </div>
+</section>
+
+<section class="scrub" id="klar">
+  <div class="wrap scrub-grid">
+    <div class="scrub-txt">
+      <h2><span lang="de">Klarere Haut, Schritt für Schritt</span><span lang="en">Clearer skin, step by step</span><span lang="ru">Чистая кожа, шаг за шагом</span></h2>
+      <p class="lead"><span lang="de">Bei Akne arbeitet Tetiana mit einer Kur: Reinigung, Peelings und die passende Pflege für zu Hause. Scrollen Sie weiter und sehen Sie, wie sich die Haut beruhigt.</span><span lang="en">For acne, Tetiana works with a course: cleansing, peels and the right care at home. Keep scrolling to see the skin calm down.</span><span lang="ru">При акне Татьяна работает курсом: чистки, пилинги и подходящий домашний уход. Прокрутите дальше и посмотрите, как кожа успокаивается.</span></p>
+      <p class="scrub-note"><span lang="de">Illustration, mit KI erstellt. Echte Ergebnisse von Kundinnen sehen Sie weiter unten.</span><span lang="en">Illustration made with AI. Real client results are further down.</span><span lang="ru">Иллюстрация, создана ИИ. Настоящие результаты клиенток ниже.</span></p>
+    </div>
+    <figure class="scrub-pic">
+      <img class="s-a" src="img/haut-vorher.jpg" alt="Illustration: Haut mit Rötungen und Unreinheiten" data-a="alt" data-en="Illustration: skin with redness and breakouts" data-ru="Иллюстрация: кожа с покраснениями и высыпаниями" loading="lazy" width="1400" height="1400">
+      <img class="s-b" src="img/haut-klar.jpg" alt="Illustration: dieselbe Haut, beruhigt und klar" data-a="alt" data-en="Illustration: the same skin, calm and clear" data-ru="Иллюстрация: та же кожа, спокойная и чистая" loading="lazy" width="1400" height="1400">
+      <figcaption class="s-l s-l1"><span lang="de">Vorher</span><span lang="en">Before</span><span lang="ru">До</span></figcaption>
+      <figcaption class="s-l s-l2"><span lang="de">Nach der Kur</span><span lang="en">After the course</span><span lang="ru">После курса</span></figcaption>
+    </figure>
   </div>
 </section>
 
@@ -645,6 +730,12 @@ const T=[
   d:{de:'Bei Trockenheit, Krähenfüssen, Augenringen und Schwellungen.',en:'For dryness, crow’s feet, dark circles and puffiness.',ru:'При сухости, «гусиных лапках», тёмных кругах и отёках.'}}
 ];
 const RES={"snali": {"de": ["Gesündere Haut", "Feinere Poren", "Talgproduktion reguliert", "Entzündungen und Reizungen gelindert"], "en": ["Healthier skin", "Finer pores", "Sebum regulated", "Inflammation and irritation calmed"], "ru": ["Здоровая кожа", "Сужение пор", "Регуляция себума", "Снятие воспалений и раздражения"]}, "azelak": {"de": ["Weniger Entzündungen", "Beugt neuen Unreinheiten vor", "Feinere Poren", "Weniger Pigmentierung"], "en": ["Less inflammation", "Helps prevent new breakouts", "Finer pores", "Less pigmentation"], "ru": ["Меньше воспалений", "Профилактика новых высыпаний", "Сужение пор", "Уменьшение пигментации"]}, "therap": {"de": ["Sichtbar feinere Poren", "Erneuerung der obersten Hautschicht", "Beugt Unreinheiten vor", "Ebenmässiger Teint"], "en": ["Visibly finer pores", "Renewal of the top skin layer", "Helps prevent breakouts", "Even skin tone"], "ru": ["Заметное сужение пор", "Обновление верхнего слоя кожи", "Профилактика высыпаний", "Ровный тон кожи"]}, "retinol": {"de": ["Hauterneuerung", "Weniger dunkle Flecken nach Akne", "Verjüngung"], "en": ["Skin renewal", "Fewer dark marks after acne", "Rejuvenation"], "ru": ["Обновление кожи", "Меньше пятен постакне", "Омоложение"]}, "coup": {"de": ["Dichtere Haut", "Gestärkte Gefässwände", "Weniger Reizung und Empfindlichkeit", "Ebenmässiger Hautton"], "en": ["Denser skin", "Stronger capillary walls", "Less irritation and sensitivity", "Even skin tone"], "ru": ["Более плотная кожа", "Укрепление стенок сосудов", "Меньше раздражения и чувствительности", "Ровный тон кожи"]}, "milk": {"de": ["Nährt und spendet Feuchtigkeit", "Glättet Fältchen", "Ebenmässiger Teint", "Ausstrahlung und Frische"], "en": ["Nourishes and hydrates", "Smooths fine lines", "Even complexion", "Radiance and freshness"], "ru": ["Питание и увлажнение", "Разглаживание морщин", "Ровный цвет лица", "Сияние и свежесть"]}, "spring": {"de": ["Nährt und spendet Feuchtigkeit", "Gesunder Teint", "Stärkt die Gefässe", "Lindert Reizungen und Rötungen"], "en": ["Nourishes and hydrates", "Healthy complexion", "Strengthens capillaries", "Soothes irritation and redness"], "ru": ["Питание и увлажнение", "Здоровый цвет лица", "Укрепление сосудов", "Снятие раздражения и покраснений"]}, "pumpkin": {"de": ["Weniger Unreinheiten", "Weniger Pigmentierung", "Lifting-Effekt", "Feinere Poren"], "en": ["Fewer breakouts", "Less pigmentation", "Lifting effect", "Finer pores"], "ru": ["Меньше высыпаний", "Меньше пигментации", "Лифтинг-эффект", "Сужение пор"]}, "fire": {"de": ["Nährt und spendet Feuchtigkeit", "Spannkraft und Lifting", "Gesunder Teint", "Weniger Pigmentierung"], "en": ["Nourishes and hydrates", "Firmness and lift", "Healthy complexion", "Less pigmentation"], "ru": ["Питание и увлажнение", "Тонус и лифтинг", "Здоровый цвет лица", "Меньше пигментации"]}, "ferul": {"de": ["Verjüngung", "Spannkraft und Lifting", "Glättet Fältchen", "Weniger Pigmentierung"], "en": ["Rejuvenation", "Firmness and lift", "Smooths wrinkles", "Less pigmentation"], "ru": ["Омоложение", "Тонус и лифтинг", "Разглаживание морщин", "Меньше пигментации"]}, "carboxy": {"de": ["Verjüngung", "Mehr Sauerstoff für die Haut", "Tiefe Feuchtigkeit", "Glättet Fältchen"], "en": ["Rejuvenation", "More oxygen for the skin", "Deep hydration", "Smooths wrinkles"], "ru": ["Омоложение", "Насыщение кожи кислородом", "Глубокое увлажнение", "Разглаживание морщин"]}, "enzym": {"de": ["Zellerneuerung", "Frische und Spannkraft", "Schönerer Teint", "Elastizität"], "en": ["Cell renewal", "Freshness and firmness", "A better complexion", "Elasticity"], "ru": ["Обновление клеток", "Свежесть и тонус", "Улучшение цвета лица", "Эластичность"]}, "fresh": {"de": ["Wasserhaushalt wiederhergestellt", "Feuchtigkeit und Nährstoffe", "Spannkraft und Elastizität", "Glättet Fältchen"], "en": ["Water balance restored", "Hydration and nourishment", "Firmness and elasticity", "Smooths wrinkles"], "ru": ["Восстановление водного баланса", "Увлажнение и питание", "Тонус и эластичность", "Разглаживание морщин"]}, "glow": {"de": ["Reinigt die Poren", "Zellerneuerung", "Ausstrahlung und Frische", "Lifting"], "en": ["Cleanses pores", "Cell renewal", "Radiance and freshness", "Lift"], "ru": ["Очищение пор", "Обновление клеток", "Сияние и свежесть", "Лифтинг"]}, "rejuv": {"de": ["Erneuerung der oberen Hautschichten", "Glättet Fältchen", "Ebenmässiger Teint", "Tiefe Feuchtigkeit"], "en": ["Renewal of the upper skin layers", "Smooths wrinkles", "Even complexion", "Deep hydration"], "ru": ["Обновление верхних слоёв кожи", "Разглаживание морщин", "Ровный цвет лица", "Глубокое увлажнение"]}, "massage": {"de": ["Regt den Lymphfluss an", "Lifting und Spannkraft", "Klarere Konturen von Gesicht, Hals und Dekolleté", "Weniger Schwellungen"], "en": ["Stimulates lymph flow", "Lift and firmness", "Clearer contours of face, neck and décolleté", "Less puffiness"], "ru": ["Лимфодренаж", "Лифтинг и тонус", "Чёткий контур лица, шеи и декольте", "Меньше отёков"]}, "eyes": {"de": ["Bessere Durchblutung", "Weniger Schwellungen", "Hellere Augenringe", "Glättet Fältchen"], "en": ["Better circulation", "Less puffiness", "Lighter dark circles", "Smooths wrinkles"], "ru": ["Улучшение микроциркуляции", "Меньше отёков", "Светлее тёмные круги", "Разглаживание морщин"]}};
+const Z={
+ stirn:{ids:['retinol','ferul','enzym','pumpkin','therap'],t:{de:'Stirn (feine Linien, Pigment, verstopfte Poren)',en:'Forehead (fine lines, pigmentation, congested pores)',ru:'Лоб (мелкие морщины, пигментация, забитые поры)'}},
+ augen:{ids:['eyes','carboxy','glow'],t:{de:'Augenpartie (Augenringe, Schwellungen, Krähenfüsse)',en:'Eye area (dark circles, puffiness, crow’s feet)',ru:'Зона вокруг глаз (тёмные круги, отёки, «гусиные лапки»)'}},
+ wangen:{ids:['snali','azelak','clean','coup','milk','spring'],t:{de:'Wangen (Akne, Rötungen, Couperose)',en:'Cheeks (acne, redness, couperose)',ru:'Щёки (акне, покраснения, купероз)'}},
+ hals:{ids:['massage','rejuv','pumpkin','carboxy'],t:{de:'Hals und Dekolleté (Spannkraft, Kontur, Pigment)',en:'Neck and décolleté (firmness, contour, pigmentation)',ru:'Шея и декольте (тонус, контур, пигментация)'}}
+};
 const C={
  all:{de:'Alle',en:'All',ru:'Все'},
  akne:{de:'Akne & Unreinheiten',en:'Acne & breakouts',ru:'Акне и высыпания',
@@ -688,8 +779,10 @@ function select(k){cur=k;showAll=false;render();}
 function render(){
   $('#chips').innerHTML=Object.keys(C).map(k=>`<button class="${cur===k?'on':''}" data-k="${k}">${C[k][L]}<span>${k==='all'?T.length:T.filter(t=>t.c.includes(k)).length}</span></button>`).join('');
   $('#chips').querySelectorAll('button').forEach(b=>b.onclick=()=>select(b.dataset.k));
-  const list=cur==='all'?T:T.filter(t=>t.c.includes(cur));
-  $('#note').innerHTML=cur==='all'?U.noteAll[L]:`${C[cur].t[L]}: <b>${list.length} ${plural(list.length,L,NF[L])}</b>`;
+  const zone=cur.startsWith('z:')?Z[cur.slice(2)]:null;
+  const list=cur==='all'?T:zone?zone.ids.map(id=>T.find(t=>t.id===id)):T.filter(t=>t.c.includes(cur));
+  document.querySelectorAll('.zb').forEach(b=>b.classList.toggle('on',cur==='z:'+b.dataset.zone));document.querySelectorAll('.fz>*').forEach(e=>e.classList.toggle('on',cur==='z:'+e.dataset.z));
+  $('#note').innerHTML=cur==='all'?U.noteAll[L]:`${(zone||C[cur]).t[L]}: <b>${list.length} ${plural(list.length,L,NF[L])}</b>`;
   const cut=PH.matches&&cur!=='all'&&!showAll&&list.length>3;const shown=cut?list.slice(0,3):list;const mb=$('#moreAll');mb.hidden=!cut;mb.textContent=U.showAll[L].replace('{n}',list.length);mb.onclick=()=>{showAll=true;render()};
   $('#cards').className=cur==='all'?'plist':'cards';
   if(cur==='all'){$('#cards').innerHTML=T.map(t=>`<button data-id="${t.id}"><b>${t.n[L]}</b><em>${t.m} ${U.min[L]}</em><strong>${t.p}</strong></button>`).join('');}
@@ -717,9 +810,19 @@ $('#send').onclick=()=>{const id=$('#fTreat').value;const t=T.find(x=>x.id===id)
   $('#bubble').textContent=lines.join('\n');$('#modal').classList.add('on')};
 $('#close').onclick=()=>$('#modal').classList.remove('on');$('#modal').onclick=e=>{if(e.target.id==='modal')$('#modal').classList.remove('on')};
 document.querySelectorAll('.langs button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+/* variants for Julia to compare: hero background, skin on scroll, face map */
+const V={bg:'care',scrub:'on',face:'on'};try{Object.assign(V,JSON.parse(localStorage.getItem('nd-v')||'{}'))}catch(e){}
+{const q=new URLSearchParams(location.search);['bg','scrub','face'].forEach(k=>{if(q.get(k))V[k]=q.get(k)})}
+function applyV(){const h=document.documentElement;Object.keys(V).forEach(k=>h.dataset[k]=V[k]);document.querySelectorAll('.vs button').forEach(b=>b.classList.toggle('on',V[b.dataset.v]===b.dataset.val));try{localStorage.setItem('nd-v',JSON.stringify(V))}catch(e){};if(V.face!=='on'&&cur.startsWith('z:'))select('all');scrubTick()}
+document.querySelectorAll('.vs button').forEach(b=>b.onclick=()=>{V[b.dataset.v]=b.dataset.val;applyV()});
+/* skin on scroll: CSS scroll-driven where supported; elsewhere a passive listener only sets a CSS variable, scrolling itself is never touched */
+const SP=$('.scrub-pic');const NATIVE=CSS.supports('animation-timeline: view()');
+function scrubTick(){if(!SP||NATIVE||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const r=SP.getBoundingClientRect(),vh=innerHeight;const p=Math.min(1,Math.max(0,(vh*.85-r.top)/(vh*.85-(vh-r.height)/2)));SP.style.setProperty('--p',p.toFixed(3))}
+if(SP&&!NATIVE)addEventListener('scroll',()=>requestAnimationFrame(scrubTick),{passive:true});
 let start='de';const q=new URLSearchParams(location.search).get('lang');if(['de','en','ru'].includes(q))start=q;else{try{const s=localStorage.getItem('nd-l');if(s)start=s}catch(e){}}
-setLang(start);setInterval(status,60000);
+setLang(start);applyV();setInterval(status,60000);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('#modal').classList.remove('on');const m=$('.menu');if(m)m.open=false}});
+document.querySelectorAll('.zb').forEach(b=>b.addEventListener('click',()=>select('z:'+b.dataset.zone)));
 document.querySelectorAll('[data-filter]').forEach(a=>a.addEventListener('click',()=>select(a.dataset.filter)));
 document.querySelectorAll('.menu nav a').forEach(a=>a.addEventListener('click',()=>{a.closest('details').open=false}));
 PH.addEventListener('change',render);
