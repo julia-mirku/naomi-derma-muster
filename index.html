@@ -24,7 +24,7 @@
   --dur-micro:120ms;--dur-short:220ms;--dur-long:420ms;
   --container:1280px;--gutter:56px;--gap-columns:32px;--section-gap:128px;
   --z-raised:10;--z-sticky-nav:300;--z-modal:400;
-  --color-paper:#F1F7F6;--color-mint:#DDEBE8;--color-warm-hi:#FBF5EF;--color-warm-lo:#F2DED0;--color-river-deep:#072E2C;--color-paper-2:#E4EEEC;--color-warm:#F5EAE1;--sea-5:rgba(10,63,61,.05);--white-55:rgba(255,255,255,.55);--color-peach:#E08F6C;--color-on-accent:#3A1F12;--color-warm-ink:#083230;--color-warm-ink-2:oklch(42% .035 70);--peach-10:rgba(232,161,129,.10);--peach-18:rgba(232,161,129,.18);--peach-25:rgba(232,161,129,.25);--shadow-warm:rgba(10,40,38,.55);--warm-60:rgba(245,234,225,.6);--color-paper-3:oklch(90% .02 185);
+  --color-paper:#F1F7F6;--color-mint:#DDEBE8;--color-warm-hi:#FBF5EF;--color-warm-lo:#F2DED0;--color-river-deep:#072E2C;--color-wall:#1E3331;--wall-70:rgba(30,51,49,.72);--wall-0:rgba(30,51,49,0);--color-paper-2:#E4EEEC;--color-warm:#F5EAE1;--sea-5:rgba(10,63,61,.05);--white-55:rgba(255,255,255,.55);--color-peach:#E08F6C;--color-on-accent:#3A1F12;--color-warm-ink:#083230;--color-warm-ink-2:oklch(42% .035 70);--peach-10:rgba(232,161,129,.10);--peach-18:rgba(232,161,129,.18);--peach-25:rgba(232,161,129,.25);--shadow-warm:rgba(10,40,38,.55);--warm-60:rgba(245,234,225,.6);--color-paper-3:oklch(90% .02 185);
   --color-card:oklch(99.5% .003 185);
   --color-ink:#0F3433;--color-ink-2:oklch(42% .04 190);--color-muted:oklch(54% .03 190);
   --color-rule:oklch(29% .045 190 / .12);
@@ -450,6 +450,26 @@ footer .wrap{align-items:center}
 .scrub-grid{align-items:center}
 .scrub-pic{aspect-ratio:1/1;min-height:0}
 @media (max-width:640px){html[data-face="on"] .chooser{gap:var(--space-md)}}
+/* v3.0 premium hero: one scene, dark panel melting into it, spaced thin type */
+.hero-bg img{display:none}
+html[data-bg="raum"] .hero-bg .bg-raum,html[data-bg="care"] .hero-bg .bg-care,html[data-bg="river"] .hero-bg .bg-river{display:block}
+.hero-bg .bg-raum{position:absolute;top:0;right:0;left:auto;width:84%;height:100%;object-position:0 50%}
+.hero::before{background:linear-gradient(90deg,var(--color-wall) 0,var(--color-wall) 16%,var(--wall-70) 34%,var(--wall-0) 54%)}
+html[data-bg="raum"] .hero-bg{background:var(--color-wall)}
+.hero-kick{display:flex;align-items:center;gap:var(--space-sm);margin-bottom:var(--space-lg);font-size:var(--text-xs);font-weight:500;letter-spacing:.28em;text-transform:uppercase;color:var(--color-accent)}
+.hero-kick i{display:block;width:48px;height:1px;background:var(--color-accent)}
+.hero-kick s{text-decoration:none;opacity:.6}
+.hero h1{font-weight:500}
+/* material: quiet linen weave over the light blocks, no pattern, no dots */
+.tex{position:relative}
+.tex::after{content:"";position:absolute;inset:0;background:url(img/leinen.jpg) 0 0/560px 560px repeat;mix-blend-mode:multiply;opacity:.85;pointer-events:none;z-index:0}
+.meet.tex::after{-webkit-mask-image:linear-gradient(to bottom,var(--color-ink) 45%,transparent);mask-image:linear-gradient(to bottom,var(--color-ink) 45%,transparent)}
+.scrub.tex::after{-webkit-mask-image:linear-gradient(to bottom,transparent,var(--color-ink) 40%);mask-image:linear-gradient(to bottom,transparent,var(--color-ink) 40%)}
+.tex>*{position:relative;z-index:1}
+.tex>.fog{position:absolute;z-index:-1;background:transparent}
+.result{background:linear-gradient(170deg,var(--color-paper) 0,var(--color-paper-2) 55%,var(--color-mint) 100%)}
+.reviews{background:linear-gradient(175deg,var(--color-paper-2) 0,var(--color-paper) 50%,var(--color-mint) 100%)}
+.scrub{background:linear-gradient(180deg,var(--color-paper-2) 0,var(--color-paper) 100%)}
 /* responsive */
 @media (max-width:1100px){
   .nav{display:none}
@@ -511,13 +531,19 @@ footer .wrap{align-items:center}
   .score>b{font-size:2.4rem}
   .mapbox{height:360px}
 }
+@media (max-width:640px){
+  .hero::before{background:linear-gradient(180deg,var(--wall-0) 0,var(--wall-0) 10%,var(--wall-70) 50%,var(--color-wall) 100%)}
+  .hero-bg .bg-raum{width:100%;object-position:72% 50%}
+  .hero-kick .hk-name,.hero-kick s{display:none}
+  .hero-kick{letter-spacing:.2em;gap:var(--space-xs)}.hero-kick i{width:28px}
+}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 <div class="draft"><span lang="de">Website-Entwurf von <b><a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a></b>, nur zur Ansicht. Gefällt er Ihnen? Wir stellen ihn unter Ihrer eigenen Adresse online.</span><span lang="en">Website draft by <b><a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a></b>, preview only. Like it? We’ll put it online at your own web address.</span><span lang="ru">Черновик сайта от <b><a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a></b>, только для просмотра. Нравится? Разместим его в интернете под вашим собственным адресом.</span>
 <div class="variants" role="group" aria-label="Varianten zum Vergleichen" data-a="aria-label" data-en="Variants to compare" data-ru="Варианты для сравнения">
-  <div class="vs"><span class="vs-k"><span lang="de">Hintergrund oben</span><span lang="en">Top background</span><span lang="ru">Фон первого экрана</span></span><button type="button" data-v="bg" data-val="care"><span lang="de">Hautpflege</span><span lang="en">Skincare</span><span lang="ru">Уход за кожей</span></button><button type="button" data-v="bg" data-val="river"><span lang="de">Fluss</span><span lang="en">River</span><span lang="ru">Река</span></button></div>
+  <div class="vs"><span class="vs-k"><span lang="de">Hintergrund oben</span><span lang="en">Top background</span><span lang="ru">Фон первого экрана</span></span><button type="button" data-v="bg" data-val="raum"><span lang="de">Kabinett</span><span lang="en">Treatment room</span><span lang="ru">Кабинет</span></button><button type="button" data-v="bg" data-val="care"><span lang="de">Hautpflege</span><span lang="en">Skincare</span><span lang="ru">Уход за кожей</span></button><button type="button" data-v="bg" data-val="river"><span lang="de">Fluss</span><span lang="en">River</span><span lang="ru">Река</span></button></div>
   <div class="vs"><span class="vs-k"><span lang="de">Foto Tetiana</span><span lang="en">Tetiana’s photo</span><span lang="ru">Фото Тетианы</span></span><button type="button" data-v="photo" data-val="block"><span lang="de">eigener Block</span><span lang="en">own section</span><span lang="ru">отдельный блок</span></button><button type="button" data-v="photo" data-val="frame"><span lang="de">oben im Rahmen</span><span lang="en">top, framed</span><span lang="ru">наверху в рамке</span></button></div>
   <div class="vs"><span class="vs-k"><span lang="de">Vorher/Nachher-Regler</span><span lang="en">Before/after slider</span><span lang="ru">Ползунок до/после</span></span><button type="button" data-v="scrub" data-val="on"><span lang="de">an</span><span lang="en">on</span><span lang="ru">вкл</span></button><button type="button" data-v="scrub" data-val="off"><span lang="de">aus</span><span lang="en">off</span><span lang="ru">выкл</span></button></div>
   <div class="vs"><span class="vs-k"><span lang="de">Gesichtskarte</span><span lang="en">Face map</span><span lang="ru">Схема лица</span></span><button type="button" data-v="face" data-val="on"><span lang="de">an</span><span lang="en">on</span><span lang="ru">вкл</span></button><button type="button" data-v="face" data-val="off"><span lang="de">aus</span><span lang="en">off</span><span lang="ru">выкл</span></button></div>
@@ -553,9 +579,10 @@ footer .wrap{align-items:center}
 
 <main id="top">
 <section class="hero">
-  <div class="hero-bg"><img class="bg-river" src="img/limmat-wasser.jpg" alt="" width="2400" height="1088"><img class="bg-care" src="img/pflege.jpg" alt="" width="2400" height="1340" fetchpriority="high"></div>
+  <div class="hero-bg"><img class="bg-raum" src="img/szene.jpg" alt="" width="2400" height="1350" fetchpriority="high"><img class="bg-river" src="img/limmat-wasser.jpg" alt="" width="2400" height="1088"><img class="bg-care" src="img/pflege.jpg" alt="" width="2400" height="1340" loading="lazy"></div>
   <div class="wrap">
     <div class="hero-txt">
+      <p class="hero-kick"><i aria-hidden="true"></i><span class="hk-name">Naomi Derma</span><s aria-hidden="true">|</s><span lang="de">Dermokosmetologie</span><span lang="en">Dermo-cosmetology</span><span lang="ru">Дермокосметология</span></p>
       <h1><span lang="de">Hautqualität ohne Injektionen</span><span lang="en">Better skin without injections</span><span lang="ru">Качество кожи без инъекций</span></h1>
       <p class="hero-sub"><span lang="de">Dermokosmetologin Tetiana Shevchuk behandelt Akne, Rosazea, Couperose und Pigmentflecken in Zürich.</span><span lang="en">Dermo-cosmetologist Tetiana Shevchuk treats acne, rosacea, couperose and pigmentation at her studio in Zurich.</span><span lang="ru">Дермокосметолог Татьяна Шевчук работает с акне, розацеа, куперозом и пигментацией в Цюрихе.</span></p>
       <div class="hero-cta">
@@ -571,7 +598,7 @@ footer .wrap{align-items:center}
   </div>
 </section>
 
-<section class="meet" id="tetiana" aria-label="Tetiana Shevchuk">
+<section class="meet tex" id="tetiana" aria-label="Tetiana Shevchuk">
   <div class="wrap">
     <figure class="meet-card">
       <img src="img/tetiana-hero.jpg" alt="Tetiana Shevchuk im Behandlungsraum" data-a="alt" data-en="Tetiana Shevchuk in her treatment room" data-ru="Татьяна Шевчук в кабинете" width="720" height="880">
@@ -626,7 +653,7 @@ footer .wrap{align-items:center}
   </div>
 </section>
 
-<section class="scrub" id="klar">
+<section class="scrub tex" id="klar">
   <div class="wrap scrub-grid">
     <div class="scrub-txt">
       <h2><span lang="de">Klarere Haut, Schritt für Schritt</span><span lang="en">Clearer skin, step by step</span><span lang="ru">Чистая кожа, шаг за шагом</span></h2>
@@ -643,7 +670,7 @@ footer .wrap{align-items:center}
   </div>
 </section>
 
-<section class="result sec">
+<section class="result sec tex">
   <div class="wrap">
     <div class="grid">
       <div class="ba">
@@ -685,7 +712,7 @@ footer .wrap{align-items:center}
   </div>
 </section>
 
-<section class="online sec grain" id="online">
+<section class="online sec tex" id="online">
   <div class="wrap grid">
     <div class="online-txt">
       <h2><span lang="de">Erst einmal Fotos schicken</span><span lang="en">Start by sending photos</span><span lang="ru">Для начала просто пришлите фото</span></h2>
@@ -697,7 +724,7 @@ footer .wrap{align-items:center}
   </div>
 </section>
 
-<section class="reviews sec" id="stimmen">
+<section class="reviews sec tex" id="stimmen">
   <div class="fog" id="fog" aria-hidden="true"></div>
   <div class="wrap">
     <div class="rev-head">
@@ -936,9 +963,9 @@ $('#send').onclick=()=>{const id=$('#fTreat').value;const t=T.find(x=>x.id===id)
 $('#close').onclick=()=>$('#modal').classList.remove('on');$('#modal').onclick=e=>{if(e.target.id==='modal')$('#modal').classList.remove('on')};
 document.querySelectorAll('.langs button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
 /* variants for Julia to compare: hero background, skin on scroll, face map */
-const V={bg:'care',scrub:'on',face:'on',photo:'block'};try{Object.assign(V,JSON.parse(localStorage.getItem('nd-v')||'{}'))}catch(e){}
+const V={bg:'raum',scrub:'on',face:'on',photo:'block'};try{Object.assign(V,JSON.parse(localStorage.getItem('nd-v3')||'{}'))}catch(e){}
 {const q=new URLSearchParams(location.search);['bg','scrub','face','photo'].forEach(k=>{if(q.get(k))V[k]=q.get(k)})}
-function applyV(){const h=document.documentElement;Object.keys(V).forEach(k=>h.dataset[k]=V[k]);document.querySelectorAll('.vs button').forEach(b=>b.classList.toggle('on',V[b.dataset.v]===b.dataset.val));try{localStorage.setItem('nd-v',JSON.stringify(V))}catch(e){};if(V.face!=='on'&&cur.startsWith('z:'))select('all')}
+function applyV(){const h=document.documentElement;Object.keys(V).forEach(k=>h.dataset[k]=V[k]);document.querySelectorAll('.vs button').forEach(b=>b.classList.toggle('on',V[b.dataset.v]===b.dataset.val));try{localStorage.setItem('nd-v3',JSON.stringify(V))}catch(e){};if(V.face!=='on'&&cur.startsWith('z:'))select('all')}
 document.querySelectorAll('.vs button').forEach(b=>b.onclick=()=>{V[b.dataset.v]=b.dataset.val;applyV()});
 /* skin on scroll: CSS scroll-driven where supported; elsewhere a passive listener only sets a CSS variable, scrolling itself is never touched */
 {const SP=$('.scrub-pic'),R=$('.ba-range');if(SP&&R){const f=()=>SP.style.setProperty('--x',R.value+'%');R.addEventListener('input',f);f()}}
