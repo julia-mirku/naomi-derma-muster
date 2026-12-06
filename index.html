@@ -509,9 +509,21 @@ html[data-bg="raum"] .hero-bg{background:var(--color-wall)}
 /* v3.6: Tetiana block: clearly visible diagonal gradient inside, sharp straight edges to neighbours */
 .about{background:linear-gradient(135deg,var(--color-river-deep) 0%,var(--color-river) 45%,var(--color-river-lt) 100%)}
 .about::before,.about::after{content:none}
-/* v3.3.1: soft seam reviews -> booking: fog fades out, bottom eases into mint */
-.reviews{background:linear-gradient(to top,var(--color-mint) 0,var(--mint-0) 260px),linear-gradient(175deg,var(--color-paper-2) 0,var(--color-paper) 50%,var(--color-mint) 100%)}
-.reviews>.fog{-webkit-mask-image:linear-gradient(to bottom,var(--color-ink) 0,var(--color-ink) calc(100% - 320px),transparent calc(100% - 60px));mask-image:linear-gradient(to bottom,var(--color-ink) 0,var(--color-ink) calc(100% - 320px),transparent calc(100% - 60px))}
+/* v3.7: texture runs continuously across block seams (fixed tile, no edge fades); 'Fotos schicken' plain background; reviews -> houses without light band */
+.tex::after{background-attachment:fixed;-webkit-mask-image:none;mask-image:none}
+.meet.tex::after{-webkit-mask-image:linear-gradient(to bottom,transparent 0,var(--color-ink) 200px);mask-image:linear-gradient(to bottom,transparent 0,var(--color-ink) 200px)}
+.finder::after{background-attachment:fixed;
+  -webkit-mask-image:linear-gradient(to right,var(--color-ink) 0,var(--color-ink) 40%,transparent 68%),linear-gradient(to bottom,var(--color-ink) 0,transparent 260px),linear-gradient(to top,var(--color-ink) 0,transparent 200px);
+  mask-image:linear-gradient(to right,var(--color-ink) 0,var(--color-ink) 40%,transparent 68%),linear-gradient(to bottom,var(--color-ink) 0,transparent 260px),linear-gradient(to top,var(--color-ink) 0,transparent 200px);
+  -webkit-mask-composite:source-over;mask-composite:add}
+@media (max-width:900px){.finder::after{display:block;
+  -webkit-mask-image:linear-gradient(to bottom,var(--color-ink) 0,transparent 260px),linear-gradient(to top,var(--color-ink) 0,transparent 200px);
+  mask-image:linear-gradient(to bottom,var(--color-ink) 0,transparent 260px),linear-gradient(to top,var(--color-ink) 0,transparent 200px)}}
+.online{background:linear-gradient(to bottom,var(--color-warm-hi) 0,var(--color-warm-hi) calc(100% - 220px),var(--color-paper-2) 100%)}
+.reviews{background:linear-gradient(to bottom,var(--color-paper-2) 0,var(--color-paper) 50%,var(--color-mint) 100%)}
+.reviews>.fog{-webkit-mask-image:linear-gradient(to bottom,transparent 0,var(--color-ink) 240px,var(--color-ink) calc(100% - 320px),transparent calc(100% - 60px));mask-image:linear-gradient(to bottom,transparent 0,var(--color-ink) 240px,var(--color-ink) calc(100% - 320px),transparent calc(100% - 60px))}
+.book::after{background:url(img/putz_naomi_halb.webp) 0 0/640px 640px repeat fixed,var(--color-mint);background-blend-mode:multiply;
+  -webkit-mask-image:linear-gradient(to bottom,var(--color-ink),transparent);mask-image:linear-gradient(to bottom,var(--color-ink),transparent)}
 /* responsive */
 @media (max-width:1100px){
   .nav{display:none}
