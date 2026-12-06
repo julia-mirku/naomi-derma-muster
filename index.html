@@ -24,7 +24,7 @@
   --dur-micro:120ms;--dur-short:220ms;--dur-long:420ms;
   --container:1280px;--gutter:56px;--gap-columns:32px;--section-gap:128px;
   --z-raised:10;--z-sticky-nav:300;--z-modal:400;
-  --color-paper:#F1F7F6;--color-mint:#DDEBE8;--color-warm-hi:#FBF5EF;--color-warm-lo:#F2DED0;--color-river-deep:#072E2C;--color-wall:#1E3331;--mint-0:rgba(221,235,232,0);--seam-res:#D6E2DF;--seam-res-0:rgba(214,226,223,0);--seam-onl:#F2ECE6;--seam-onl-0:rgba(242,236,230,0);--seam-rev:#DEE7E4;--seam-rev-0:rgba(222,231,228,0);--warm-hi-0:rgba(251,245,239,0);--river-0:rgba(10,63,61,0);--color-river-hi:#1D6560;--wall-70:rgba(30,51,49,.72);--wall-0:rgba(30,51,49,0);--color-paper-2:#E4EEEC;--color-warm:#F5EAE1;--sea-5:rgba(10,63,61,.05);--white-55:rgba(255,255,255,.55);--color-peach:#E08F6C;--color-on-accent:#3A1F12;--color-warm-ink:#083230;--color-warm-ink-2:oklch(42% .035 70);--peach-10:rgba(232,161,129,.10);--peach-18:rgba(232,161,129,.18);--peach-25:rgba(232,161,129,.25);--shadow-warm:rgba(10,40,38,.55);--warm-60:rgba(245,234,225,.6);--color-paper-3:oklch(90% .02 185);
+  --color-paper:#F1F7F6;--color-mint:#DDEBE8;--color-warm-hi:#FBF5EF;--color-warm-lo:#F2DED0;--color-river-deep:#072E2C;--color-wall:#1E3331;--mint-0:rgba(221,235,232,0);--seam-res:#D6E2DF;--seam-res-0:rgba(214,226,223,0);--seam-onl:#F2ECE6;--seam-onl-0:rgba(242,236,230,0);--seam-rev:#DEE7E4;--seam-rev-0:rgba(222,231,228,0);--warm-hi-0:rgba(251,245,239,0);--river-0:rgba(10,63,61,0);--color-river-hi:#1D6560;--color-river-lt:#2F7D75;--wall-70:rgba(30,51,49,.72);--wall-0:rgba(30,51,49,0);--color-paper-2:#E4EEEC;--color-warm:#F5EAE1;--sea-5:rgba(10,63,61,.05);--white-55:rgba(255,255,255,.55);--color-peach:#E08F6C;--color-on-accent:#3A1F12;--color-warm-ink:#083230;--color-warm-ink-2:oklch(42% .035 70);--peach-10:rgba(232,161,129,.10);--peach-18:rgba(232,161,129,.18);--peach-25:rgba(232,161,129,.25);--shadow-warm:rgba(10,40,38,.55);--warm-60:rgba(245,234,225,.6);--color-paper-3:oklch(90% .02 185);
   --color-card:oklch(99.5% .003 185);
   --color-ink:#0F3433;--color-ink-2:oklch(42% .04 190);--color-muted:oklch(54% .03 190);
   --color-rule:oklch(29% .045 190 / .12);
@@ -506,6 +506,9 @@ html[data-bg="raum"] .hero-bg{background:var(--color-wall)}
 @media (max-width:900px){.result .grid{grid-template-columns:minmax(0,1fr)}.ba{justify-content:center}.ba img{height:260px}}
 @media (min-width:901px){html .result{padding-block:48px}.result .room{margin-top:32px}.result .room-i{aspect-ratio:1/1}.result .grid{align-items:stretch}.ba img{height:var(--ba-h,330px)}}
 .result-h{margin-bottom:var(--space-lg)}
+/* v3.6: Tetiana block: clearly visible diagonal gradient inside, sharp straight edges to neighbours */
+.about{background:linear-gradient(135deg,var(--color-river-deep) 0%,var(--color-river) 45%,var(--color-river-lt) 100%)}
+.about::before,.about::after{content:none}
 /* v3.3.1: soft seam reviews -> booking: fog fades out, bottom eases into mint */
 .reviews{background:linear-gradient(to top,var(--color-mint) 0,var(--mint-0) 260px),linear-gradient(175deg,var(--color-paper-2) 0,var(--color-paper) 50%,var(--color-mint) 100%)}
 .reviews>.fog{-webkit-mask-image:linear-gradient(to bottom,var(--color-ink) 0,var(--color-ink) calc(100% - 320px),transparent calc(100% - 60px));mask-image:linear-gradient(to bottom,var(--color-ink) 0,var(--color-ink) calc(100% - 320px),transparent calc(100% - 60px))}
