@@ -499,6 +499,13 @@ html[data-bg="raum"] .hero-bg{background:var(--color-wall)}
   mask-image:linear-gradient(90deg,var(--color-ink) 0,var(--color-ink) 54%,transparent 62%),linear-gradient(to bottom,var(--color-ink) 0,var(--color-ink) calc(100% - 160px),transparent 100%);
   -webkit-mask-composite:source-in;mask-composite:intersect}
 @media (max-width:640px){.hero::after{display:none}}
+/* v3.5: acne before/after photos smaller (same picture, same crop, only size) */
+.result .grid{grid-template-columns:auto minmax(0,1fr);align-items:center}
+.ba{grid-template-columns:auto auto}
+.ba img{height:300px;width:auto;aspect-ratio:390/705}
+@media (max-width:900px){.result .grid{grid-template-columns:minmax(0,1fr)}.ba{justify-content:center}.ba img{height:260px}}
+@media (min-width:901px){html .result{padding-block:48px}.result .room{margin-top:32px}.result .room-i{aspect-ratio:1/1}.result .grid{align-items:stretch}.ba img{height:var(--ba-h,330px)}}
+.result-h{margin-bottom:var(--space-lg)}
 /* v3.3.1: soft seam reviews -> booking: fog fades out, bottom eases into mint */
 .reviews{background:linear-gradient(to top,var(--color-mint) 0,var(--mint-0) 260px),linear-gradient(175deg,var(--color-paper-2) 0,var(--color-paper) 50%,var(--color-mint) 100%)}
 .reviews>.fog{-webkit-mask-image:linear-gradient(to bottom,var(--color-ink) 0,var(--color-ink) calc(100% - 320px),transparent calc(100% - 60px));mask-image:linear-gradient(to bottom,var(--color-ink) 0,var(--color-ink) calc(100% - 320px),transparent calc(100% - 60px))}
@@ -705,13 +712,13 @@ html[data-bg="raum"] .hero-bg{background:var(--color-wall)}
 
 <section class="result sec tex">
   <div class="wrap">
+    <h2 class="result-h"><span lang="de">Akne und Post&#8209;Akne: jeder Fall einzeln</span><span lang="en">Acne and post&#8209;acne: every case treated individually</span><span lang="ru">Акне и постакне: каждый случай отдельно</span></h2>
     <div class="grid">
       <div class="ba">
         <figure><img src="img/akne-vorher.jpg" alt="Haut mit Akne vor der Behandlung" data-a="alt" data-en="Skin with acne before the treatment" data-ru="Кожа с акне до процедур" loading="lazy" width="390" height="705"><figcaption><span lang="de">Vorher</span><span lang="en">Before</span><span lang="ru">До</span></figcaption></figure>
         <figure><img src="img/akne-nachher.jpg" alt="Dieselbe Kundin nach der Behandlung" data-a="alt" data-en="The same client after the treatment" data-ru="Та же клиентка после процедур" loading="lazy" width="398" height="705"><figcaption><span lang="de">Nachher</span><span lang="en">After</span><span lang="ru">После</span></figcaption></figure>
       </div>
       <div class="result-txt">
-        <h2><span lang="de">Akne und Post&#8209;Akne: jeder Fall einzeln</span><span lang="en">Acne and post&#8209;acne: every case treated individually</span><span lang="ru">Акне и постакне: каждый случай отдельно</span></h2>
         <p class="quote"><span lang="de">«Ich helfe meinen Kundinnen und Kunden, Akne und Unreinheiten loszuwerden.<br>Ich gehe jeden Fall individuell an und konzentriere mich auf das konkrete Hautproblem.»</span><span lang="en">“I help my clients get rid of acne and breakouts.<br>I approach every case individually and pay particular attention to the specific problem.”</span><span lang="ru">«Я помогаю своим пациентам избавиться от акне и высыпаний.<br>К каждому случаю я подхожу индивидуально, уделяя особое внимание конкретным проблемам.»</span></p>
         <p class="src"><span lang="de">Tetiana Shevchuk</span><span lang="en">Tetiana Shevchuk</span><span lang="ru">Татьяна Шевчук</span></p>
         <p class="lead"><span lang="de">Zuerst schaut sie sich die Haut an: Entzündungen, Empfindlichkeit, Ihre Pflege zu Hause.<br>Danach folgen Reinigung und Peelings als Kur, zum Beispiel Snalipeel S mit 10 bis 12 Behandlungen, und die passenden Produkte für zu Hause.</span><span lang="en">First she looks at the skin: inflammation, sensitivity, your home care.<br>Then comes a course of cleansing treatments and peels, for example Snalipeel S with 10 to 12 sessions, and the right products for home.</span><span lang="ru">Сначала Татьяна оценивает состояние кожи: воспаления, чувствительность, ваш домашний уход.<br>Затем назначает курс чисток и пилингов, например Snalipeel S, от 10 до 12 процедур, и подбирает средства для дома.</span></p>
