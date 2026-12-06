@@ -516,6 +516,11 @@ html[data-bg="raum"] .hero-bg{background:var(--color-wall)}
 .about::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:url(img/putz_naomi_dunkel.webp) 0 0/640px 640px repeat fixed;mix-blend-mode:soft-light;opacity:.5}
 .about-txt .about-role{margin-top:calc(-1 * var(--space-xs));font-size:var(--text-lead);color:var(--color-ink-2)}
 .finder::before{background:linear-gradient(to bottom,var(--color-wall) 0,var(--wall-0) 200px),linear-gradient(to bottom,var(--color-mint) 0,transparent 260px,transparent calc(100% - 200px),var(--color-paper-2) 100%),var(--tint-12)}
+/* v3.10: before/after pair only in 'Klarere Haut'; Akne block = quote left, text right, no empty space */
+html .result .grid{grid-template-columns:minmax(0,1fr)}
+.result-txt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--space-xs) var(--space-2xl);align-items:start}
+.result-txt .quote{grid-column:1;grid-row:1;margin:0}.result-txt .src{grid-column:1;grid-row:2;margin:0}.result-txt .lead{grid-column:2;grid-row:1/span 2;margin:0}
+@media (max-width:900px){html .result .room{margin-top:32px}.result-txt{grid-template-columns:minmax(0,1fr);gap:var(--space-md)}.result-txt .quote,.result-txt .src,.result-txt .lead{grid-column:1;grid-row:auto}}
 /* v3.8: water photo darkens smoothly into deep green, footer lies on it (no flat band) */
 footer{position:relative;z-index:3;background:transparent;margin-top:calc(-1 * var(--fh,0px))}
 @media (max-width:640px){html body{padding-bottom:0}html footer{padding-bottom:calc(var(--space-lg) + 80px)}}
@@ -712,10 +717,6 @@ footer{position:relative;z-index:3;background:transparent;margin-top:calc(-1 * v
   <div class="wrap">
     <h2 class="result-h"><span lang="de">Akne und Post&#8209;Akne: jeder Fall einzeln</span><span lang="en">Acne and post&#8209;acne: every case treated individually</span><span lang="ru">Акне и постакне: каждый случай отдельно</span></h2>
     <div class="grid">
-      <div class="ba">
-        <figure><img src="img/akne-vorher.jpg" alt="Haut mit Akne vor der Behandlung" data-a="alt" data-en="Skin with acne before the treatment" data-ru="Кожа с акне до процедур" loading="lazy" width="390" height="705"><figcaption><span lang="de">Vorher</span><span lang="en">Before</span><span lang="ru">До</span></figcaption></figure>
-        <figure><img src="img/akne-nachher.jpg" alt="Dieselbe Kundin nach der Behandlung" data-a="alt" data-en="The same client after the treatment" data-ru="Та же клиентка после процедур" loading="lazy" width="398" height="705"><figcaption><span lang="de">Nachher</span><span lang="en">After</span><span lang="ru">После</span></figcaption></figure>
-      </div>
       <div class="result-txt">
         <p class="quote"><span lang="de">«Ich helfe meinen Kundinnen und Kunden, Akne und Unreinheiten loszuwerden.<br>Ich gehe jeden Fall individuell an und konzentriere mich auf das konkrete Hautproblem.»</span><span lang="en">“I help my clients get rid of acne and breakouts.<br>I approach every case individually and pay particular attention to the specific problem.”</span><span lang="ru">«Я помогаю своим пациентам избавиться от акне и высыпаний.<br>К каждому случаю я подхожу индивидуально, уделяя особое внимание конкретным проблемам.»</span></p>
         <p class="src"><span lang="de">Tetiana Shevchuk</span><span lang="en">Tetiana Shevchuk</span><span lang="ru">Татьяна Шевчук</span></p>
