@@ -871,7 +871,7 @@ footer{position:relative;z-index:3;background:transparent;margin-top:calc(-1 * v
         <div class="direct"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><span lang="de">Direkter Kontakt zu Tetiana, ohne Buchungsplattform dazwischen.</span><span lang="en">Direct contact with Tetiana, no booking platform in between.</span><span lang="ru">Связь напрямую с Татьяной, без сервисов-посредников.</span></span></div>
         <p class="call"><span lang="de">Oder anrufen:</span><span lang="en">Or call:</span><span lang="ru">Или позвоните:</span> <a href="tel:+41795502962">079 550 29 62</a></p>
     </div>
-    <div class="kv-sw" role="group" aria-label="Varianten"><button type="button" data-kv="now" class="on"><span lang="de">Jetzt</span><span lang="en">Now</span><span lang="ru">Сейчас</span></button><button type="button" data-kv="a1">A1</button><button type="button" data-kv="a2">A2</button></div>
+    <div class="kv-sw" role="group" aria-label="Varianten"><button type="button" data-kv="now" class="on"><span lang="de">Jetzt</span><span lang="en">Now</span><span lang="ru">Сейчас</span></button><button type="button" data-kv="a2">A2</button></div>
     <div class="book-grid">
       <div class="panel">
         <div class="hours-h"><h3><span lang="de">Öffnungszeiten</span><span lang="en">Opening hours</span><span lang="ru">Часы работы</span></h3><span class="state" id="state"></span></div>
@@ -880,11 +880,6 @@ footer{position:relative;z-index:3;background:transparent;margin-top:calc(-1 * v
           <a href="https://www.google.com/maps/search/?api=1&amp;query=Limmatquai%20118%2C%208001%20Z%C3%BCrich" target="_blank" rel="noopener"><b>Limmatquai 118</b>8001 Zürich</a>
           <a href="tel:+41795502962"><b>079 550 29 62</b><span lang="de">Telefon</span><span lang="en">Phone</span><span lang="ru">Телефон</span></a>
           <a href="https://www.instagram.com/naomi_derma.ch/" target="_blank" rel="noopener"><b>Instagram</b>@naomi_derma.ch</a>
-        </div>
-        <div class="kv-strip kv-a1" hidden>
-          <img src="img/kabinett-a1.jpg" alt="Ruhiger Behandlungsraum" data-a="alt" data-en="Calm treatment room" data-ru="Спокойный кабинет" loading="lazy" width="1920" height="1072" style="object-position:50% 55%">
-          <span class="kv-ki"><span lang="de">Stimmungsbild, mit KI erstellt.</span><span lang="en">Mood image, created with AI.</span><span lang="ru">Атмосферное фото, создано ИИ.</span></span>
-          <div class="kv-card"><div><b>Limmatquai 118</b><span>8001 Zürich<span class="kv-dot"> · </span><span class="kv-walk"><span lang="de">2 Min. ab Tram Central</span><span lang="en">2 min from Central tram stop</span><span lang="ru">2 мин. от трамвая Central</span></span></span></div><a class="kv-route" href="https://www.google.com/maps/dir/?api=1&amp;destination=Limmatquai%20118%2C%208001%20Z%C3%BCrich" target="_blank" rel="noopener">Route ↗</a></div>
         </div>
         <div class="kv-strip kv-a2" hidden>
           <img src="img/zuerich-a2.jpg" alt="Zürich an der Limmat" data-a="alt" data-en="Zurich on the Limmat" data-ru="Цюрих на Лиммате" loading="lazy" width="1920" height="1072" style="object-position:50% 45%">
@@ -1101,7 +1096,7 @@ PH.addEventListener('change',render);
 /* header: hide on scroll down, show on any scroll up (passive, scrolling itself untouched) */
 {const T=$('.top'),D=$('.draft');if(T){let ly=scrollY;addEventListener('scroll',()=>{const y=scrollY,m=document.querySelector('.menu[open]');if(y<ly||m||y<=(D?D.offsetHeight:0)+T.offsetHeight)T.classList.remove('hide');else if(y>ly)T.classList.add('hide');ly=y},{passive:true})}}
 /* map variants Jetzt | A | B */
-{const G=document.querySelector('.book-grid'),S=document.querySelector('.kv-sw');if(G&&S){const P={a1:G.querySelector('.kv-a1'),a2:G.querySelector('.kv-a2')};S.querySelectorAll('button').forEach(b=>b.onclick=()=>{const v=b.dataset.kv;S.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));if(v==='now')delete G.dataset.kv;else G.dataset.kv=v;Object.keys(P).forEach(k=>P[k].hidden=k!==v)})}}
+{const G=document.querySelector('.book-grid'),S=document.querySelector('.kv-sw');if(G&&S){const P={a2:G.querySelector('.kv-a2')};S.querySelectorAll('button').forEach(b=>b.onclick=()=>{const v=b.dataset.kv;S.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));if(v==='now')delete G.dataset.kv;else G.dataset.kv=v;Object.keys(P).forEach(k=>P[k].hidden=k!==v)})}}
 </script>
 
 </body>
