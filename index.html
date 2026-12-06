@@ -509,6 +509,13 @@ html[data-bg="raum"] .hero-bg{background:var(--color-wall)}
 /* v3.6: Tetiana block: clearly visible diagonal gradient inside, sharp straight edges to neighbours */
 .about{background:linear-gradient(135deg,var(--color-river-deep) 0%,var(--color-river) 45%,var(--color-river-lt) 100%)}
 .about::before,.about::after{content:none}
+/* v3.9: portrait block removed; small before/after slider; Faktur 1 on the Tetiana block (over the approved diagonal green) */
+@media (min-width:901px){.scrub-grid{grid-template-columns:minmax(0,1fr) auto;align-items:center}html .scrub{padding-block:var(--space-2xl) 0}html .klar-ba img{height:360px}}
+@media (max-width:900px){.klar-ba{justify-content:center}html .klar-ba img{height:260px}}
+.about{position:relative;isolation:isolate}
+.about::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:url(img/putz_naomi_dunkel.webp) 0 0/640px 640px repeat fixed;mix-blend-mode:soft-light;opacity:.5}
+.about-txt .about-role{margin-top:calc(-1 * var(--space-xs));font-size:var(--text-lead);color:var(--color-ink-2)}
+.finder::before{background:linear-gradient(to bottom,var(--color-wall) 0,var(--wall-0) 200px),linear-gradient(to bottom,var(--color-mint) 0,transparent 260px,transparent calc(100% - 200px),var(--color-paper-2) 100%),var(--tint-12)}
 /* v3.8: water photo darkens smoothly into deep green, footer lies on it (no flat band) */
 footer{position:relative;z-index:3;background:transparent;margin-top:calc(-1 * var(--fh,0px))}
 @media (max-width:640px){html body{padding-bottom:0}html footer{padding-bottom:calc(var(--space-lg) + 80px)}}
@@ -604,7 +611,6 @@ footer{position:relative;z-index:3;background:transparent;margin-top:calc(-1 * v
 <div class="draft"><span lang="de">Website-Entwurf von <b><a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a></b>, nur zur Ansicht. Gefällt er Ihnen? Wir stellen ihn unter Ihrer eigenen Adresse online.</span><span lang="en">Website draft by <b><a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a></b>, preview only. Like it? We’ll put it online at your own web address.</span><span lang="ru">Черновик сайта от <b><a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a></b>, только для просмотра. Нравится? Разместим его в интернете под вашим собственным адресом.</span>
 <div class="variants" role="group" aria-label="Varianten zum Vergleichen" data-a="aria-label" data-en="Variants to compare" data-ru="Варианты для сравнения">
   <div class="vs"><span class="vs-k"><span lang="de">Hintergrund oben</span><span lang="en">Top background</span><span lang="ru">Фон первого экрана</span></span><button type="button" data-v="bg" data-val="raum"><span lang="de">Kabinett</span><span lang="en">Treatment room</span><span lang="ru">Кабинет</span></button><button type="button" data-v="bg" data-val="care"><span lang="de">Hautpflege</span><span lang="en">Skincare</span><span lang="ru">Уход за кожей</span></button><button type="button" data-v="bg" data-val="river"><span lang="de">Fluss</span><span lang="en">River</span><span lang="ru">Река</span></button></div>
-  <div class="vs"><span class="vs-k"><span lang="de">Foto Tetiana</span><span lang="en">Tetiana’s photo</span><span lang="ru">Фото Тетианы</span></span><button type="button" data-v="photo" data-val="block"><span lang="de">eigener Block</span><span lang="en">own section</span><span lang="ru">отдельный блок</span></button><button type="button" data-v="photo" data-val="frame"><span lang="de">oben im Rahmen</span><span lang="en">top, framed</span><span lang="ru">наверху в рамке</span></button></div>
   <div class="vs"><span class="vs-k"><span lang="de">Vorher/Nachher-Regler</span><span lang="en">Before/after slider</span><span lang="ru">Ползунок до/после</span></span><button type="button" data-v="scrub" data-val="on"><span lang="de">an</span><span lang="en">on</span><span lang="ru">вкл</span></button><button type="button" data-v="scrub" data-val="off"><span lang="de">aus</span><span lang="en">off</span><span lang="ru">выкл</span></button></div>
   <div class="vs"><span class="vs-k"><span lang="de">Gesichtskarte</span><span lang="en">Face map</span><span lang="ru">Схема лица</span></span><button type="button" data-v="face" data-val="on"><span lang="de">an</span><span lang="en">on</span><span lang="ru">вкл</span></button><button type="button" data-v="face" data-val="off"><span lang="de">aus</span><span lang="en">off</span><span lang="ru">выкл</span></button></div>
 </div></div>
@@ -651,30 +657,6 @@ footer{position:relative;z-index:3;background:transparent;margin-top:calc(-1 * v
       </div>
       <p class="hero-note"><span class="hstars" aria-hidden="true">★★★★★</span><span lang="de"><b>5,0</b> bei 66 Bewertungen auf Treatwell, über 12 Jahre Erfahrung, Beratung auf Deutsch, Englisch und Russisch</span><span lang="en"><b>5.0</b> from 66 reviews on Treatwell, over 12 years of experience, consultations in German, English and Russian</span><span lang="ru"><b>5,0</b> по 66 отзывам на Treatwell, больше 12 лет опыта, консультации на немецком, английском и русском</span></p>
     </div>
-    <figure class="hero-pic">
-      <div class="hero-mat"><img src="img/tetiana-hero.jpg" alt="Tetiana Shevchuk im Behandlungsraum" data-a="alt" data-en="Tetiana Shevchuk in her treatment room" data-ru="Татьяна Шевчук в кабинете" width="720" height="880"></div>
-      <figcaption><b><span lang="de">Tetiana Shevchuk</span><span lang="en">Tetiana Shevchuk</span><span lang="ru">Татьяна Шевчук</span></b><span lang="de">Dermokosmetologin, Hochschulstudium in Pharmakologie</span><span lang="en">Dermo-cosmetologist, university degree in pharmacology</span><span lang="ru">Дермокосметолог, высшее медицинское образование (фармакология)</span></figcaption>
-    </figure>
-  </div>
-</section>
-
-<section class="meet tex" id="tetiana" aria-label="Tetiana Shevchuk">
-  <div class="wrap">
-    <figure class="meet-card">
-      <img src="img/tetiana-hero.jpg" alt="Tetiana Shevchuk im Behandlungsraum" data-a="alt" data-en="Tetiana Shevchuk in her treatment room" data-ru="Татьяна Шевчук в кабинете" width="720" height="880">
-      <figcaption>
-        <b class="meet-name"><span lang="de">Tetiana Shevchuk</span><span lang="en">Tetiana Shevchuk</span><span lang="ru">Татьяна Шевчук</span></b>
-        <span class="meet-role"><span lang="de">Dermokosmetologin, Hochschulstudium in Pharmakologie</span><span lang="en">Dermo-cosmetologist, university degree in pharmacology</span><span lang="ru">Дермокосметолог, высшее медицинское образование (фармакология)</span></span>
-        <button class="btn btn-soft meet-tog" type="button" aria-expanded="false" aria-controls="meetMore"><span lang="de">Mehr über Tetiana</span><span lang="en">More about Tetiana</span><span lang="ru">Подробнее о Татьяне</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
-      </figcaption>
-      <div class="meet-more" id="meetMore" hidden>
-        <div class="meet-more-in">
-    <p><span lang="de">Seit über 12 Jahren arbeite ich als Dermokosmetologin.<br>Ich habe ein medizinisches Hochschulstudium in Pharmakologie abgeschlossen und mich in Dermatologie weitergebildet.</span><span lang="en">I have been working as a dermo-cosmetologist for over 12 years.<br>I hold a university medical degree in pharmacology and trained further in dermatology and skin diseases.</span><span lang="ru">Я работаю дермокосметологом больше 12 лет.<br>У меня высшее медицинское образование (фармакология), я изучала дерматологию и кожные заболевания.</span></p>
-    <p><span lang="de">Ich arbeite mit Peelings, Gerätebehandlungen, Massagen und individuell abgestimmter Pflege.<br>Der Plan richtet sich nach Ihrer Haut und Ihren Bedürfnissen.</span><span lang="en">I work with peels, device treatments, massage and individually selected skincare.<br>Every plan is tailored to your skin and your needs.</span><span lang="ru">В работе использую пилинги, аппаратные процедуры, массажи и индивидуальный подбор ухода.<br>Программу составляю с учётом ваших потребностей и состояния кожи.</span></p>
-          <p class="talks"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span><span lang="de"><b>Referentin und auf Fachkongressen unterwegs.</b> 2026 war Tetiana bei der AMWC in Monaco und bei MEDER.</span><span lang="en"><b>Speaker, and a regular at professional congresses.</b> In 2026 Tetiana attended AMWC in Monaco and MEDER.</span><span lang="ru"><b>Выступает спикером и ездит на профессиональные конгрессы.</b> В 2026 году Татьяна была на AMWC в Монако и на MEDER.</span></span></p>
-        </div>
-      </div>
-    </figure>
   </div>
 </section>
 
@@ -717,16 +699,12 @@ footer{position:relative;z-index:3;background:transparent;margin-top:calc(-1 * v
   <div class="wrap scrub-grid">
     <div class="scrub-txt">
       <h2><span lang="de">Klarere Haut, Schritt für Schritt</span><span lang="en">Clearer skin, step by step</span><span lang="ru">Чистая кожа, шаг за шагом</span></h2>
-      <p class="lead"><span lang="de">Bei Akne arbeitet Tetiana mit einer Kur: Reinigung, Peelings und die passende Pflege für zu Hause. <br>Ziehen Sie den Regler und vergleichen Sie selbst.</span><span lang="en">For acne, Tetiana works with a course: cleansing, peels and the right care at home. <br>Drag the slider and compare for yourself.</span><span lang="ru">При акне Татьяна работает курсом: чистки, пилинги и подходящий домашний уход. <br>Потяните ползунок и сравните сами.</span></p>
+      <p class="lead"><span lang="de">Bei Akne arbeitet Tetiana mit einer Kur: Reinigung, Peelings und die passende Pflege für zu Hause.</span><span lang="en">For acne, Tetiana works with a course: cleansing, peels and the right care at home.</span><span lang="ru">При акне Татьяна работает курсом: чистки, пилинги и подходящий домашний уход.</span></p>
     </div>
-    <figure class="scrub-pic">
-      <img class="s-a" src="img/haut-vorher.jpg" alt="Haut mit Rötungen und Unreinheiten" data-a="alt" data-en="Skin with redness and breakouts" data-ru="Кожа с покраснениями и высыпаниями" loading="lazy" width="1400" height="1400">
-      <img class="s-b" src="img/haut-klar.jpg" alt="Dieselbe Haut, beruhigt und klar" data-a="alt" data-en="The same skin, calm and clear" data-ru="Та же кожа, спокойная и чистая" loading="lazy" width="1400" height="1400">
-      <span class="s-l s-l1"><span lang="de">Vorher</span><span lang="en">Before</span><span lang="ru">До</span></span>
-      <span class="s-l s-l2"><span lang="de">Nach der Kur</span><span lang="en">After the course</span><span lang="ru">После курса</span></span>
-          <input class="ba-range" type="range" min="0" max="100" value="50" step="1" aria-label="Vorher und nachher vergleichen" data-a="aria-label" data-en="Compare before and after" data-ru="Сравнить до и после">
-      <span class="ba-line" aria-hidden="true"><span class="ba-knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span></span>
-    </figure>
+    <div class="ba klar-ba">
+      <figure><img src="img/akne-vorher.jpg" alt="Haut mit Akne vor der Behandlung" data-a="alt" data-en="Skin with acne before the treatment" data-ru="Кожа с акне до процедур" loading="lazy" width="390" height="705"><figcaption><span lang="de">Vorher</span><span lang="en">Before</span><span lang="ru">До</span></figcaption></figure>
+      <figure><img src="img/akne-nachher.jpg" alt="Dieselbe Kundin nach der Behandlung" data-a="alt" data-en="The same client after the treatment" data-ru="Та же клиентка после процедур" loading="lazy" width="398" height="705"><figcaption><span lang="de">Nachher</span><span lang="en">After</span><span lang="ru">После</span></figcaption></figure>
+    </div>
   </div>
 </section>
 
@@ -758,6 +736,7 @@ footer{position:relative;z-index:3;background:transparent;margin-top:calc(-1 * v
     <div class="about-pic"><img src="img/regal.jpg" alt="Tetiana Shevchuk am Produktregal" data-a="alt" data-en="Tetiana Shevchuk at the product shelf" data-ru="Татьяна Шевчук у полки с косметикой" loading="lazy"></div>
     <div class="about-txt">
       <h2><span lang="de">Tetiana Shevchuk</span><span lang="en">Tetiana Shevchuk</span><span lang="ru">Татьяна Шевчук</span></h2>
+      <p class="about-role"><span lang="de">Dermokosmetologin, Hochschulstudium in Pharmakologie</span><span lang="en">Dermo-cosmetologist, university degree in pharmacology</span><span lang="ru">Дермокосметолог, высшее медицинское образование (фармакология)</span></p>
       <p class="quote"><span lang="de">«Hautqualität erhalten, ohne Injektionen.»</span><span lang="en">“Preserving skin quality without injections.”</span><span lang="ru">«Сохраняю качество кожи без инъекций.»</span></p>
       <p><span lang="de">Seit über 12 Jahren arbeite ich als Dermokosmetologin.<br>Ich habe ein medizinisches Hochschulstudium in Pharmakologie abgeschlossen und mich in Dermatologie weitergebildet.</span><span lang="en">I have been working as a dermo-cosmetologist for over 12 years.<br>I hold a university medical degree in pharmacology and trained further in dermatology and skin diseases.</span><span lang="ru">Я работаю дермокосметологом больше 12 лет. У меня высшее медицинское образование (фармакология), я изучала дерматологию и кожные заболевания.</span></p>
       <p><span lang="de">Ich arbeite mit Peelings, Gerätebehandlungen, Massagen und individuell abgestimmter Pflege.<br>Der Plan richtet sich nach Ihrer Haut und Ihren Bedürfnissen.</span><span lang="en">I work with peels, device treatments, massage and individually selected skincare.<br>Every plan is tailored to your skin and your needs.</span><span lang="ru">В работе использую пилинги, аппаратные процедуры, массажи и индивидуальный подбор ухода.<br>Программу составляю с учётом ваших потребностей и состояния кожи.</span></p>
@@ -1025,6 +1004,7 @@ document.querySelectorAll('.langs button').forEach(b=>b.onclick=()=>setLang(b.da
 /* variants for Julia to compare: hero background, skin on scroll, face map */
 const V={bg:'raum',scrub:'on',face:'on',photo:'block'};try{Object.assign(V,JSON.parse(localStorage.getItem('nd-v3')||'{}'))}catch(e){}
 {const q=new URLSearchParams(location.search);['bg','scrub','face','photo'].forEach(k=>{if(q.get(k))V[k]=q.get(k)})}
+V.photo='block';
 function applyV(){const h=document.documentElement;Object.keys(V).forEach(k=>h.dataset[k]=V[k]);document.querySelectorAll('.vs button').forEach(b=>b.classList.toggle('on',V[b.dataset.v]===b.dataset.val));try{localStorage.setItem('nd-v3',JSON.stringify(V))}catch(e){};if(V.face!=='on'&&cur.startsWith('z:'))select('all')}
 document.querySelectorAll('.vs button').forEach(b=>b.onclick=()=>{V[b.dataset.v]=b.dataset.val;applyV()});
 /* skin on scroll: CSS scroll-driven where supported; elsewhere a passive listener only sets a CSS variable, scrolling itself is never touched */
