@@ -486,6 +486,13 @@ html[data-bg="raum"] .hero-bg{background:var(--color-wall)}
 .book{padding-top:176px}
 .book::after{content:"";position:absolute;left:0;right:0;top:0;height:200px;z-index:-1;pointer-events:none;background:linear-gradient(to bottom,var(--color-mint),var(--mint-0))}
 .book-bg::after{content:"";position:absolute;left:0;right:0;bottom:0;height:160px;background:linear-gradient(to top,var(--color-river),var(--river-0))}
+/* v3.3: Faktur 1 (plaster tile), Naomi mint tone, half strength; never on photos, fades out before the drops */
+.tex::after{background:url(img/putz_naomi.webp) 0 0/640px 640px repeat;opacity:.5}
+.finder::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:url(img/putz_naomi.webp) 0 0/640px 640px repeat;mix-blend-mode:multiply;opacity:.5;
+  -webkit-mask-image:linear-gradient(to right,var(--color-ink) 0,var(--color-ink) 40%,transparent 68%),linear-gradient(to bottom,transparent 0,var(--color-ink) 200px,var(--color-ink) calc(100% - 200px),transparent 100%);
+  mask-image:linear-gradient(to right,var(--color-ink) 0,var(--color-ink) 40%,transparent 68%),linear-gradient(to bottom,transparent 0,var(--color-ink) 200px,var(--color-ink) calc(100% - 200px),transparent 100%);
+  -webkit-mask-composite:source-in;mask-composite:intersect}
+@media (max-width:900px){.finder::after{display:none}}
 /* responsive */
 @media (max-width:1100px){
   .nav{display:none}
